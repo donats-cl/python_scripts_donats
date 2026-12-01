@@ -1,0 +1,268 @@
+{
+  "hero_build_id": 10,
+  "hero_id": 63,
+  "author_account_id": 1021153446,
+  "last_updated_timestamp": 1795977945,
+  "name": "Mina - Side-Carry Offlaner (burst + sustain)",
+  "description": "Оффлейнер-ассасин: Love Bites и Rake для урона, Spirit Lifesteal и Radiant Regeneration для сустейна, Mystic Vulnerability и Tankbuster для среза.",
+  "language": 0,
+  "version": 0,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": 968099481,
+            "annotation": "Extra Spirit. Ранний урон Rake и Love Bites (Mobalytics, билд Rina).",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1998374645,
+            "annotation": "Mystic Burst. Копит бонусный урон для способности, которая бьёт достаточно сильно: Rake и срабатывания Love Bites (dodge.gg).",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3633614685,
+            "annotation": "Extra Health. У Mina самая низкая базовая живучесть в игре (dodge.gg).",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 876563814,
+            "annotation": "Spirit Lifesteal. Лечение от спирит-урона: Love Bites бьёт спиритом при каждой пуле. Сустейн оффлейнера на линии. Описание в локализации не нашлось, проверь цифры.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Лайн",
+        "description": "Spirit Power, burst и сустейн",
+        "width": 350.0,
+        "height": 301.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 2121044373,
+            "annotation": "Tankbuster. Копит бонусный урон для способности, которая бьёт достаточно сильно (игнорирует Spirit Resist). Rina: работает с Rake на 1 очке или Love Bites на 2.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2081037738,
+            "annotation": "Mystic Vulnerability. После урона способностью снижает цели Spirit Resist: усиливает Rake, Love Bites и ульт, а также спирит-урон союзников.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2947183272,
+            "annotation": "Radiant Regeneration. В бою даёт лечение и скорость при касте способности. У Mina частый каст Rake и Sanguine Retreat, а по Mobalytics он срабатывает от Love Bites.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3696726732,
+            "annotation": "Toxic Bullets. Пули копят кровотечение (процент макс. здоровья) и режут лечение цели. Билд Rina, высокий масштаб.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Мидгейм: урон и сустейн",
+        "description": "Tankbuster, срез и лечение при касте",
+        "width": 300.0,
+        "height": 330.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 2519598785,
+            "annotation": "Boundless Spirit. Больше Spirit Power: Rina рекомендует брать как можно раньше, потому что Mina хуже фармит лес в поздней игре.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 343572757,
+            "annotation": "Spirit Burn. Значительный спирит-урон по цели вызывает взрыв и горение: урон со временем и сниженное лечение. Мета-билд MetaBot (44.9% побед).",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2480592370,
+            "annotation": "Ricochet. Пули рикошетят по ближайшим врагам, применяя проки: Love Bites и Toxic Bullets на нескольких врагов.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 915014646,
+            "annotation": "Transcendent Cooldown. Снижает КД способностей и предметов: Rake, Retreat и Nox Nostra (150с) чаще готовы.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Лейт: масштаб",
+        "description": "Boundless Spirit, Spirit Burn, Ricochet",
+        "width": 300.0,
+        "height": 330.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 3731635960,
+            "annotation": "Dispel Magic. Снять дебаффы + временное здоровье и скорость. Против замедлений и DoT.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3357231760,
+            "annotation": "Unstoppable. Иммун к Stun, Silence, Sleep, Root и Disarm. Слот актива.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1378931225,
+            "annotation": "Metal Skin. Иммунитет к пулям на время: против вражеских ган-коров. Слот актива.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 4075861416,
+            "annotation": "Spirit Rend. Режет цели Spirit Resist: больше урона от спирит-способностей и пассивов.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1813726886,
+            "annotation": "Slowing Hex. Замедляет цель и запрещает использовать предметы и способности на движение. Против мобильных героев.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1976391348,
+            "annotation": "Cold Front. AoE-замедление + урон.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3144988365,
+            "annotation": "Decay. Спирит-дебафф для длительных драк.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3261353684,
+            "annotation": "Superior Cooldown. Снижает КД способностей, вместо Transcendent Cooldown на раннем этапе.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1292979587,
+            "annotation": "Surge of Power, имбью на Love Bites: 4 -> 6.52 спирит-урона на пулю (MetaBot). Постоянный Spirit Power + скорость при касте.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 754480263,
+            "annotation": "Mystic Expansion. Имбью на Rake или Retreat: больше дальность.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2951612397,
+            "annotation": "Duration Extender. Имбью: дольше эффект (баффы Retreat T1/Love Bites T3).",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3585132399,
+            "annotation": "Fortitude. После паузы без урона даёт регенерацию здоровья.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2163598980,
+            "annotation": "Spirit Resilience. Живучесть против спирит-урона вражеских магов (Calico, Sinclair и т.д.).",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Ситуативно",
+        "description": "Под состав врагов",
+        "width": 383.0,
+        "height": 284.0,
+        "optional": true
+      },
+      {
+        "name": "Советы/Tips",
+        "description": "1. Mina не танк: самая низкая базовая живучесть в игре, билд делает из неё оффлейнера-ассасина, который пуляет, исчезает и добивает. Роль оффлейнера по конспекту (впитывать урон, держать контакт) для неё выполняется уходом, а не блоком.\n2. Rake: конус 60 градусов, урон 60 + 6% от недостающего здоровья цели, лечит на 25 за убийство (30 в T2), убивает крипов под порогом и возвращает часть КД. Ставь на врагов ниже 50% здоровья.\n3. Love Bites: пули добавляют спирит-урон, а способности копят «укус» с индивидуальным КД на цель (10с, T3 -5с и +25% скорострельность на 5с). Урон пассива не вызывает Mystic Regeneration или Suppressor, процы только от самого укуса. Radiant Regeneration работает на попадание.\n4. Sanguine Retreat: неуязвимость на 0.65с, лети на 9м, повторный каст в течение 4с (T3 +1 каст). Не отменяет такие заклинания, как Telekinesis Wraith, лучше входить в них лбом или бить в пол. Можно кастовать во время ульта.\n5. Nox Nostra: облако летучих мышей, 150с КД (T2 -45с, итого 105с). Каждый укус против героя навсегда добавляет мышей. Каст 0.5с. Не бей по крипам.\n6. Порядок: Love Bites в стрельбе -> Retreat к цели -> Rake -> Nox Nostra, если безопасно (roonby, Mobalytics).\n7. Срез: Mystic Vulnerability, Tankbuster (игнорирует Spirit Resist), Spirit Burn. Mina уязвима к Slowing Hex и Billy's Chain Gang, а против них возьми Dispel Magic.\n8. Тайминги из конспекта: 10-я минута оффлейнер несёт урну, 15-я идём с кором на мидбосса.\n9. Цифры из файлов игры и гайдов (Mobalytics, dodge.gg, MetaBot); проверь в игре после последнего патча. Win rate Mina сейчас низкий (около 45%).",
+        "width": 1054.0,
+        "height": 600.0
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": 193508101,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 2398133749,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 1233782561,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 3379486147,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 193508101,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 193508101,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 2398133749,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 193508101,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 1233782561,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 1233782561,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 3379486147,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 2398133749,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 1233782561,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 3379486147,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 2398133749,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 3379486147,
+          "currency_type": 1,
+          "delta": -5
+        }
+      ]
+    }
+  },
+  "tags": [
+    1233782561,
+    2121044373,
+    2519598785
+  ],
+  "publish_timestamp": 1795977945
+}

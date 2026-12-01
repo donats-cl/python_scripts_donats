@@ -1,0 +1,275 @@
+{
+  "hero_build_id": 8,
+  "hero_id": 10,
+  "author_account_id": 1021153446,
+  "last_updated_timestamp": 1795879904,
+  "name": "Paradox - Mid-Support (heal + barrier + core buff)",
+  "description": "Мид-саппорт: Time Wall усиливает пули кора и защищает от пуль, Healing Nova и Divine Barrier, срез Spirit Resist, Pulse Grenade для усиления урона по цели.",
+  "language": 0,
+  "version": 0,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": 1710079648,
+            "annotation": "Healing Rite. Даёт регенерацию и скорость союзнику (кору), можно на себя; сбивается уроном от героев. Сустейн кора на мид-линии. ПРОДАТЬ первым, когда нужен слот под актив.",
+            "sell_priority": 1
+          },
+          {
+            "ability_id": 968099481,
+            "annotation": "Extra Spirit. Базовый Spirit Power: усиливает Pulse Grenade (урон + стаки усиления) и силу лечения Nova.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2951612397,
+            "annotation": "Duration Extender, имбью на Time Wall: стена живёт дольше (5.5с базово), дольше защищает кора от пуль и усиливает его выстрелы.",
+            "sell_priority": 0,
+            "imbue_target_ability_id": 1366719170
+          },
+          {
+            "ability_id": 380806748,
+            "annotation": "Compress Cooldown, имбью на Pulse Grenade: КД 32с короче, чаще усиление урона цели для кора и замедление.",
+            "sell_priority": 0,
+            "imbue_target_ability_id": 58655583
+          },
+          {
+            "ability_id": 857669956,
+            "annotation": "Guardian Ward. Барьер + скорость цели, можно на себя (на союзнике КД вдвое короче). Первая кнопка спасения кора. ПРОДАТЬ вторым, когда купишь Divine Barrier.",
+            "sell_priority": 2
+          },
+          {
+            "ability_id": 2566692615,
+            "annotation": "Healing Booster. Усиливает эффективность твоего лечения: Healing Nova, Rescue Beam.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Лайн (сустейн кора)",
+        "description": "Healing Rite и Guardian Ward потом продаём (лимит 4 актива)",
+        "width": 350.0,
+        "height": 330.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 2956256701,
+            "annotation": "Healing Nova. Лечит тебя и ближайших союзников. Гайд из вашего конспекта: мид-саппорт берёт на 10-й минуте под командные драки.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3261353684,
+            "annotation": "Superior Cooldown. Снижает КД способностей: Time Wall (25с) и Pulse Grenade чаще, ульт 95с реже мешает.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2108215830,
+            "annotation": "Heroic Aura. Даёт Bullet Resist ближайшим союзникам: кор рядом переживает фокус вражеских коров.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1804594021,
+            "annotation": "Rescue Beam. Лечит союзника и тебя, один раз за лечение можно подтянуть цель к себе: вытаскивает кора из-под дива. Слот актива.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2081037738,
+            "annotation": "Mystic Vulnerability. После урона способностью снижает цели Spirit Resist: усиливает пульсы, спирит-урон команды.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "С 10-й минуты: Nova и защита",
+        "description": "Healing Nova, Heroic Aura, Rescue Beam",
+        "width": 300.0,
+        "height": 330.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 1662311306,
+            "annotation": "Divine Barrier. Снимает дебаффы кроме стана, даёт барьер + скорость цели, можно на себя (на союзнике КД вдвое короче). Основная защитная кнопка кора.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1797283378,
+            "annotation": "Infuser. Spirit Lifesteal и Spirit Power: пульсы Pulse Grenade лечат тебя, а урон растёт.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 915014646,
+            "annotation": "Transcendent Cooldown. Снижает КД способностей и предметов: Nova, Barrier и Rescue Beam чаще готовы.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Лейт: барьер и отдача",
+        "description": "Divine Barrier, Infuser, Transcendent Cooldown",
+        "width": 300.0,
+        "height": 301.0
+      },
+      {
+        "mods": [
+          {
+            "ability_id": 3357231760,
+            "annotation": "Unstoppable. Иммун к Stun, Silence, Sleep, Root и Disarm. Против вражеского контроля на кора, если Divine Barrier не хватает.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1427630806,
+            "annotation": "Healing Tempo. Применённое тобой лечение даёт цели баффы. Дорогой T4 для лейта вместо Infuser.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1763073141,
+            "annotation": "Recharging Rush. Значительный урон восстанавливает заряд каждой способности с зарядами: Time Wall получает 3 заряда с T3.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2481177645,
+            "annotation": "Hunter's Aura. Режет Bullet Resist и скорострельность ближайших врагов. Срез для кора, если стоишь рядом.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1770441818,
+            "annotation": "Weakening Headshot. Попадание в голову режет Bullet Resist цели: срез для кора-ганнера.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1144549437,
+            "annotation": "Spirit Shredder. Пули снижают Spirit Resist цели и дают вам и союзникам Spirit Lifesteal против неё. Для кора-спиритщика.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2617435668,
+            "annotation": "Cursed Relic. Прерывает, заглушает, разоружает и блокирует предметы, снимает баффы (кроме ультов). Прерывает вражеский канальный ульт. Слот актива.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 1254091416,
+            "annotation": "Knockdown. Стан после короткой задержки: остановить цель, летящую в кора. Слот актива.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 2121044373,
+            "annotation": "Tankbuster. Копит бонусный урон для способности, которая бьёт достаточно сильно (игнорирует Spirit Resist). Против танков.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3005970438,
+            "annotation": "Escalating Exposure. Стакающийся Spirit Amp на цели: сильнее пульсы по ключевой цели.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 334300056,
+            "annotation": "Stamina Mastery. Больше стамины для позиционирования рядом с кором.",
+            "sell_priority": 0
+          },
+          {
+            "ability_id": 3731635960,
+            "annotation": "Dispel Magic. Снять дебаффы. Альтернатива Divine Barrier против слоу и DoT.",
+            "sell_priority": 0
+          }
+        ],
+        "name": "Ситуативно",
+        "description": "Под состав врагов и кора",
+        "width": 383.0,
+        "height": 284.0,
+        "optional": true
+      },
+      {
+        "name": "Советы/Tips",
+        "description": "1. Лимит: не более 4 активов. Продавай Healing Rite и Guardian Ward по мере покупки Healing Nova, Rescue Beam и Divine Barrier.\n2. Роль мид-саппорта (по вашему конспекту): стоишь рядом со своим кором, средняя/задняя линия. Задача: массовый отхил (Healing Nova), барьеры, защита кора от влёта, усиление его урона. Не лезь вперёд.\n3. Time Wall: стена 8м останавливает вражеские пули и снаряды, а вражеские замедляются на 64%. Союзные пули, пролетающие через неё, летят быстрее и бьют на 30% сильнее: ставь стену между своим кором и врагами, а кор стреляет сквозь неё. T3 даёт 3 заряда.\n4. Pulse Grenade: пульсы 35 урона каждые 0.8с, радиус растёт, на цели стакается усиление урона +4% за стак на 8с и замедление 20%. Бросай на ключевую цель кора: твой урон мал, но кор бьёт по ней сильнее.\n5. Kinetic Carbine: заряженный выстрел замораживает время для цели. Пока заряжаешь, скорость бега +25%, а в воздухе тебя тоже замедляет. Бери, чтобы остановить вражеского нападающего.\n6. Paradoxical Swap (ульт): меняет вас с вражеским героем местами, 150 урона. T1 даёт барьер 200 на 8с, T2 -30с КД и 13м к дальности, T3 меняет и всех рядом в радиусе 7м и бьёт на 10% макс. здоровья. Используй, чтобы выдернуть вражеского кора под огонь своей команды, и убедись, что место, куда ты попадаешь, не равно смерти.\n7. Тайминги из вашего конспекта: с 10-й минуты Healing Nova, на 15-й минуте спускаетесь с кором на мидбосса.\n8. Срез: Pulse Grenade сам даёт стаки усиления, плюс Mystic Vulnerability. Для кора-ганнера возьми Hunter's Aura и Weakening Headshot из «Ситуативно».\n9. Цифры из файлов игры; проверь в игре после последнего патча.",
+        "width": 1054.0,
+        "height": 600.0
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": 1366719170,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 58655583,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 1128670012,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 2917891787,
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": 1366719170,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 58655583,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 1366719170,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 2917891787,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 58655583,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 1366719170,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 2917891787,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 1128670012,
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": 2917891787,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 58655583,
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": 1128670012,
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": 1128670012,
+          "currency_type": 1,
+          "delta": -5
+        }
+      ]
+    }
+  },
+  "tags": [
+    1366719170,
+    2956256701,
+    1662311306
+  ],
+  "publish_timestamp": 1795879904
+}
