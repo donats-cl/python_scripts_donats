@@ -1,0 +1,268 @@
+{
+  "hero_build_id": 390439,
+  "hero_id": "Infernus",
+  "author_account_id": 167576350,
+  "last_updated_timestamp": 1779092472,
+  "name": "Copy of [Syfernus]",
+  "description": "123",
+  "language": 0,
+  "version": 9,
+  "origin_build_id": 0,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": "Restorative Shot"
+          },
+          {
+            "ability_id": "Mystic Regeneration"
+          },
+          {
+            "ability_id": "Extra Charge"
+          },
+          {
+            "ability_id": "Rapid Rounds"
+          },
+          {
+            "ability_id": "Swift Striker"
+          },
+          {
+            "ability_id": "Radiant Regeneration"
+          },
+          {
+            "ability_id": "Spirit Lifesteal"
+          },
+          {
+            "ability_id": "Rapid Recharge"
+          },
+          {
+            "ability_id": "Counterspell"
+          },
+          {
+            "ability_id": "Burst Fire"
+          },
+          {
+            "ability_id": "Dispel Magic"
+          },
+          {
+            "ability_id": "Mystic Vulnerability"
+          },
+          {
+            "ability_id": "Cold Front"
+          },
+          {
+            "ability_id": "Metal Skin"
+          },
+          {
+            "ability_id": "Spirit Rend"
+          },
+          {
+            "ability_id": "Infuser"
+          },
+          {
+            "ability_id": "Escalating Exposure"
+          },
+          {
+            "ability_id": "Ricochet"
+          },
+          {
+            "ability_id": "Unstoppable"
+          },
+          {
+            "ability_id": "Arctic Blast"
+          },
+          {
+            "ability_id": "Plated Armor"
+          },
+          {
+            "ability_id": "Ethereal Shift"
+          },
+          {
+            "ability_id": "Spellslinger"
+          },
+          {
+            "ability_id": "Transcendent Cooldown"
+          }
+        ],
+        "name": "=",
+        "description": "",
+        "width": 1131.0,
+        "height": 367.5
+      },
+      {
+        "mods": [],
+        "name": "=",
+        "description": "",
+        "width": 1131.0,
+        "height": 367.5
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Flame Dash",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Napalm",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Afterburn",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Concussive Combustion",
+          "currency_type": 1,
+          "delta": -5
+        }
+      ]
+    }
+  },
+  "tags": [],
+  "publish_timestamp": 1779092472
+}

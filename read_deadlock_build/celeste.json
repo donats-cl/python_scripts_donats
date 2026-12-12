@@ -1,0 +1,172 @@
+{
+  "hero_build_id": 926542,
+  "hero_id": "Celeste",
+  "author_account_id": 1155553513,
+  "last_updated_timestamp": 1795862373,
+  "name": "Copy of [Celesta]",
+  "description": "Celesta",
+  "language": 0,
+  "version": 5,
+  "origin_build_id": 459305,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": "Restorative Shot"
+          },
+          {
+            "ability_id": "Mystic Regeneration"
+          },
+          {
+            "ability_id": "Extra Charge"
+          },
+          {
+            "ability_id": "Mystic Shot"
+          },
+          {
+            "ability_id": "Radiant Regeneration"
+          },
+          {
+            "ability_id": "Cold Front"
+          },
+          {
+            "ability_id": "Spirit Lifesteal"
+          },
+          {
+            "ability_id": "Torment Pulse"
+          },
+          {
+            "ability_id": "Counterspell"
+          },
+          {
+            "ability_id": "Rapid Recharge"
+          },
+          {
+            "ability_id": "Dispel Magic"
+          },
+          {
+            "ability_id": "Mystic Vulnerability"
+          },
+          {
+            "ability_id": "Metal Skin"
+          },
+          {
+            "ability_id": "Escalating Exposure"
+          },
+          {
+            "ability_id": "Infuser"
+          },
+          {
+            "ability_id": "Arctic Blast"
+          },
+          {
+            "ability_id": "Spellslinger"
+          },
+          {
+            "ability_id": "Unstoppable"
+          },
+          {
+            "ability_id": "Ethereal Shift"
+          },
+          {
+            "ability_id": "Plated Armor"
+          },
+          {
+            "ability_id": "Transcendent Cooldown"
+          }
+        ],
+        "name": "=",
+        "description": "",
+        "width": 1131.0,
+        "height": 367.5
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": "Light Eater",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Radiant Daggers",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Dazzling Trick",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Shining Wonder",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Radiant Daggers",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Radiant Daggers",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Light Eater",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Light Eater",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Light Eater",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Radiant Daggers",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Dazzling Trick",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Dazzling Trick",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Dazzling Trick",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Shining Wonder",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Shining Wonder",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Shining Wonder",
+          "currency_type": 1,
+          "delta": -5
+        }
+      ]
+    }
+  },
+  "tags": [],
+  "publish_timestamp": 1795862373
+}

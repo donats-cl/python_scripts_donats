@@ -1,0 +1,164 @@
+{
+  "hero_build_id": 512088,
+  "hero_id": "Mirage",
+  "author_account_id": 1155553513,
+  "last_updated_timestamp": 1796342400,
+  "name": "Mirage Djinn Hunter",
+  "description": "Mirage: Djinn's Mark и Dust Devil, охота на цель и мобильность через Traveler",
+  "language": 0,
+  "version": 1,
+  "origin_build_id": 0,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": "Rapid Rounds"
+          },
+          {
+            "ability_id": "Swift Striker"
+          },
+          {
+            "ability_id": "Burst Fire"
+          },
+          {
+            "ability_id": "Ricochet"
+          },
+          {
+            "ability_id": "Extra Charge"
+          },
+          {
+            "ability_id": "Mystic Slow"
+          },
+          {
+            "ability_id": "Decay"
+          },
+          {
+            "ability_id": "Cold Front"
+          },
+          {
+            "ability_id": "Spirit Rend"
+          },
+          {
+            "ability_id": "Spellslinger"
+          },
+          {
+            "ability_id": "Mystic Vulnerability"
+          },
+          {
+            "ability_id": "Escalating Exposure"
+          },
+          {
+            "ability_id": "Infuser"
+          },
+          {
+            "ability_id": "Counterspell"
+          },
+          {
+            "ability_id": "Dispel Magic"
+          },
+          {
+            "ability_id": "Rapid Recharge"
+          },
+          {
+            "ability_id": "Ethereal Shift"
+          },
+          {
+            "ability_id": "Unstoppable"
+          },
+          {
+            "ability_id": "Metal Skin"
+          },
+          {
+            "ability_id": "Plated Armor"
+          }
+        ],
+        "name": "=",
+        "description": "",
+        "width": 1131.0,
+        "height": 367.5
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": "Fire Scarabs",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Fire Scarabs",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Djinn's Mark",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Djinn's Mark",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Dust Devil",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Dust Devil",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Fire Scarabs",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Traveler",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Djinn's Mark",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Dust Devil",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Traveler",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Fire Scarabs",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Djinn's Mark",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Dust Devil",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Traveler",
+          "currency_type": 1,
+          "delta": -5
+        }
+      ]
+    }
+  },
+  "tags": [],
+  "publish_timestamp": 1796342400
+}

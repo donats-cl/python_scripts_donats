@@ -156,7 +156,7 @@ if __name__ == "__main__":
     )
     print("Saved to normal_build.json")
 
-    for i in glob("*.json"):
+    for i in glob("./convert/*.json"):
         with (
             open(i, "r", encoding="utf-8") as f,
             open(f"{i}_token.txt", "w", encoding="utf-8") as w,

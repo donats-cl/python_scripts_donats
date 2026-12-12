@@ -1,0 +1,255 @@
+{
+  "hero_build_id": 943251,
+  "hero_id": "Shiv",
+  "author_account_id": 1155553513,
+  "last_updated_timestamp": 1793291713,
+  "name": "Copy of [Copy of [Shifon]]",
+  "description": "s",
+  "language": 0,
+  "version": 1,
+  "origin_build_id": 417440,
+  "details": {
+    "mod_categories": [
+      {
+        "mods": [
+          {
+            "ability_id": "Restorative Shot"
+          },
+          {
+            "ability_id": "Mystic Regeneration"
+          },
+          {
+            "ability_id": "Extra Charge"
+          },
+          {
+            "ability_id": "Mystic Shot"
+          },
+          {
+            "ability_id": "Radiant Regeneration"
+          },
+          {
+            "ability_id": "Spirit Lifesteal"
+          },
+          {
+            "ability_id": "Torment Pulse"
+          },
+          {
+            "ability_id": "Counterspell"
+          },
+          {
+            "ability_id": "Rapid Recharge"
+          },
+          {
+            "ability_id": "Dispel Magic"
+          },
+          {
+            "ability_id": "Spirit Rend"
+          },
+          {
+            "ability_id": "Metal Skin"
+          },
+          {
+            "ability_id": "Mystic Vulnerability"
+          },
+          {
+            "ability_id": "Cold Front"
+          },
+          {
+            "ability_id": "Infuser"
+          },
+          {
+            "ability_id": "Escalating Exposure"
+          },
+          {
+            "ability_id": "Ethereal Shift"
+          },
+          {
+            "ability_id": "Mystic Reverb"
+          },
+          {
+            "ability_id": "Plated Armor"
+          },
+          {
+            "ability_id": "Arctic Blast"
+          },
+          {
+            "ability_id": "Unstoppable"
+          },
+          {
+            "ability_id": "Transcendent Cooldown"
+          }
+        ],
+        "name": "=",
+        "description": "",
+        "width": 1131.0,
+        "height": 367.5
+      }
+    ],
+    "ability_order": {
+      "currency_changes": [
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 2,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Slice and Dice",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 1,
+          "delta": -1
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Bloodletting",
+          "currency_type": 1,
+          "delta": -5
+        },
+        {
+          "ability_id": "Killing Blow",
+          "currency_type": 1,
+          "delta": -2
+        },
+        {
+          "ability_id": "Serrated Knives",
+          "currency_type": 2,
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "tags": [],
+  "publish_timestamp": 1793291713
+}

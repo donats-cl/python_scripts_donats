@@ -1,13 +1,29 @@
 # DbDPerkColor
 
-color from tier list `Otzdarva`
+Перекрашивает «чистые» иконки перков Dead by Daylight: берёт цвет фона из «грязных» текстур
+(dirty_textures), строит градиентный ромб-фон с рамкой (ускорено Numba) и вставляет иконку по центру.
+Стиль/цвета вдохновлены тир-листом Otzdarva.
 
-## Structure
-`
-DbDPerkColor
-|- clean_icons
-|- dirty_textures
-|- out_put...
-`
+## Установка
 
-# Я В АХУЕ ЧТО ТАК СДЕЛАЛ
+Зависимости ставятся автоматически при первом запуске, но можно и вручную:
+
+```
+pip install pillow numba numpy
+```
+
+## Запуск
+
+```
+python main.py
+```
+
+## Структура
+
+```
+clean_icons/           # чистые иконки (вход)
+dirty_textures/        # грязные текстуры (источник цвета фона)
+output_clean_textures/ # результат (выход, .png)
+```
+
+Соответствие файлов ищется по относительному пути: `clean_icons/<x>` ↔ `dirty_textures/<x>`.
