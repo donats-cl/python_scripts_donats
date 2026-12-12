@@ -10,12 +10,12 @@ with open("h.json", "r", encoding="utf-8") as f:
     d: list[dict] = json.load(f)
     for i in d:
         # print("-"*100)
-        if i.get("header") == "YouTube":
+        if i.get("header") == "YouTube" and not "2026" in i.get("time", ""):
             continue
         # print(f"{i=}")
         sub = i.get("subtitles")
         # print(f"{sub=}")
-        ru = sub[0] if type(sub) == list else sub
+        ru = sub[0] if isinstance(sub, list) else sub
         # print(f"{r=}")
         if not ru:
             continue

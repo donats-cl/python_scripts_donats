@@ -1,5 +1,6 @@
-import requests
+import os
 
+import requests
 from dotenv import load_dotenv
 
 prompt = """I have a bunch of games on Steam. I want to find a game I'll enjoy playing. Here's a list of the games I own:
@@ -27,7 +28,7 @@ games = []
 
 for i in res.get("games"):
     name = i.get("name")
-    time = i.get("playtime_forever")/60
+    time = i.get("playtime_forever") / 60
     # if time < 1: continue
     games.append([name, time])
 
