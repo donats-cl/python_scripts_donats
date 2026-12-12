@@ -22,3 +22,6 @@ python main.py
 - Только Windows с установленным Steam; путь `Steam\userdata` жёстко задан в `main.py`.
 - Целевая папка игры удаляется и перезаписывается — используйте осторожно.
 - `_test.py` — утилита перечисления аккаунтов.
+
+
+python -m nuitka --mode=onefile app.py

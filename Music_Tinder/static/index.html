@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef">
+<title>Music Tinder</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #faf6ef;
+    --surface: #fffdf8;
+    --surface-2: #f6efe3;
+    --border: #e6dccb;
+    --text: #2e2723;
+    --muted: #6f6459;
+    --like: #d9603b;
+    --dislike: #6b7a8f;
+    --shadow: rgba(90, 70, 50, .12);
+    --accent: #b4643c;
+    --on-accent: #1f1814;
+    --card: var(--surface);
+    --panel: var(--surface-2);
+    --line: var(--border);
+    --nope: var(--dislike);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: radial-gradient(1100px 620px at 50% -12%, var(--surface) 0%, var(--bg) 58%) fixed;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100dvh;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+  .brand span { color: var(--accent); }
+  .badge {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background .25s, color .25s;
+  }
+  .badge.ready {
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--like), var(--accent));
+    border-color: transparent;
+    font-weight: 700;
+  }
+  .head-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
+  .sessions-btn {
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .sessions-btn:hover { color: var(--text); border-color: var(--accent); }
+  .sessions-btn[aria-expanded="true"] {
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--like), var(--accent));
+    border-color: transparent;
+  }
+  .deck { position: relative; flex: 1; min-height: 400px; }
+  .card {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 18px 42px var(--shadow), 0 4px 12px rgba(90, 70, 50, .08);
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
+  }
+  .card.ghost {
+    z-index: 1;
+    pointer-events: none;
+    opacity: .45;
+    filter: saturate(.6);
+    transform: scale(.95) translateY(10px);
+  }
+  .cover { position: relative; flex: 1 1 58%; min-height: 190px; background: var(--surface-2); }
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    color: #c9b8a0;
+    background: linear-gradient(150deg, var(--surface-2), var(--bg));
+  }
+  .stamp {
+    position: absolute;
+    top: 18px;
+    padding: 4px 10px;
+    border: 3px solid currentColor;
+    border-radius: 9px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity .08s linear;
+  }
+  .stamp.like { left: 18px; color: var(--like); transform: rotate(-12deg); }
+  .stamp.nope { right: 18px; color: var(--nope); transform: rotate(12deg); }
+  .meta { padding: 14px 16px 16px; background: linear-gradient(to top, var(--surface) 70%, rgba(255, 253, 248, .86)); }
+  .title {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .artist { margin-top: 2px; font-size: 15px; color: var(--muted); }
+  .album { margin-top: 2px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .prob {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--like);
+    background: var(--surface);
+    color: var(--like);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .prob.cold {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .audio-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .play {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--like));
+    color: var(--on-accent);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .play:disabled { opacity: .3; cursor: default; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .empty {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    border: 1.5px dashed var(--line);
+    border-radius: 22px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .empty-icon { font-size: 56px; color: var(--border); }
+  .empty p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .retry {
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .round {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform .12s ease, opacity .2s;
+  }
+  .round:active { transform: scale(.92); }
+  .round.like { border: 0; background: linear-gradient(135deg, var(--like), var(--accent)); color: var(--on-accent); }
+  .round.nope { color: var(--dislike); }
+  .round.undo { width: 46px; height: 46px; font-size: 20px; color: var(--muted); }
+  .round:disabled { opacity: .35; cursor: default; }
+  .counters { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+  .counters b { color: var(--text); }
+  .vol { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .vol input[type="range"] {
+    width: 110px;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .vol input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--border); }
+  .vol input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--like);
+    box-shadow: 0 1px 4px var(--shadow);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .vol input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: var(--border); }
+  .vol input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--like);
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .vol input[type="range"]:focus-visible { outline: 2px solid var(--like); outline-offset: 3px; border-radius: 999px; }
+  .vol span { min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+  .hint { text-align: center; font-size: 11px; color: var(--muted); }
+  .sessions {
+    position: fixed;
+    top: 60px;
+    right: max(12px, calc(50% - 214px));
+    z-index: 25;
+    width: min(360px, calc(100vw - 24px));
+    max-height: min(62vh, 430px);
+    overflow-y: auto;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 16px 40px var(--shadow);
+    font-size: 12px;
+  }
+  .sessions-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .sessions-head b { color: var(--muted); font-size: 11px; letter-spacing: .3px; text-transform: uppercase; }
+  .sessions-close { padding: 2px 4px; border: 0; background: transparent; color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
+  .sessions-close:hover { color: var(--text); }
+  .sessions-row {
+    display: grid;
+    grid-template-columns: 1fr 48px 30px 30px 48px;
+    gap: 5px;
+    align-items: center;
+    padding: 6px;
+    border-radius: 9px;
+  }
+  .sessions-row + .sessions-row { border-top: 1px solid var(--line); }
+  .sessions-row.head { padding-bottom: 2px; }
+  .sessions-row.current { border: 1px solid var(--like); background: var(--surface-2); border-radius: 9px; }
+  .sess-h { color: var(--muted); font-size: 10px; letter-spacing: .2px; text-transform: uppercase; }
+  .sess-h.right { text-align: right; }
+  .sess-date { color: var(--text); font-variant-numeric: tabular-nums; }
+  .sess-num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .sess-rate { color: var(--like); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .sess-tag { display: block; color: var(--like); font-size: 9px; font-weight: 700; letter-spacing: .2px; }
+  .sessions-empty { display: block; padding: 16px 4px; color: var(--muted); text-align: center; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 30;
+    max-width: 90vw;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--surface);
+    font-size: 13px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity .2s ease, transform .2s ease;
+    box-shadow: 0 10px 30px var(--shadow);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .hidden { display: none !important; }
+  @media (max-height: 720px) {
+    .deck { min-height: 340px; }
+    .cover { min-height: 150px; }
+    .round { width: 56px; height: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">♪ Music<span>Tinder</span></div>
+    <div class="head-actions">
+      <button class="sessions-btn" id="sessionsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="История сеансов">📚 сеансы</button>
+      <div class="badge" id="modelBadge" title="нужно ≥ 30 свайпов для обучения">модель: холодный старт</div>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <div class="card ghost" id="ghost" aria-hidden="true">
+      <div class="cover"><img id="ghostCover" alt="" draggable="false"></div>
+    </div>
+    <div class="card" id="card">
+      <div class="cover">
+        <img id="cover" alt="" draggable="false">
+        <div class="cover-fallback" id="coverFallback">♪</div>
+        <div class="stamp like" id="overlayLike">LIKE</div>
+        <div class="stamp nope" id="overlayNope">NOPE</div>
+      </div>
+      <div class="meta">
+        <div class="title" id="title">…</div>
+        <div class="artist" id="artist"></div>
+        <div class="album" id="album"></div>
+        <div class="chips" id="chips"></div>
+        <div class="audio-row">
+          <button id="playBtn" class="play" aria-label="Воспроизвести превью" disabled>▶</button>
+          <span id="previewLabel" class="muted">нет превью</span>
+        </div>
+      </div>
+    </div>
+    <div class="empty hidden" id="empty">
+      <div class="empty-icon">♪</div>
+      <p id="emptyText">Загружаем треки…</p>
+      <button class="retry" id="retryBtn">Повторить</button>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button class="round nope" id="dislikeBtn" aria-label="Не нравится">✕</button>
+    <button class="round undo" id="undoBtn" aria-label="Отменить последний свайп" disabled>↺</button>
+    <button class="round like" id="likeBtn" aria-label="Нравится">♥</button>
+  </div>
+  <div class="counters">
+    <span>♥ <b id="likeCount">0</b></span>
+    <span>✕ <b id="dislikeCount">0</b></span>
+    <span>всего <b id="totalCount">0</b></span>
+    <label class="vol"><span aria-hidden="true">🔊</span><input id="vol" type="range" min="0" max="100" step="1" value="35" aria-label="Громкость"><span id="volVal">35%</span></label>
+  </div>
+  <div class="hint">← / → свайп · U отмена · пробел превью</div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+<div class="sessions hidden" id="sessions" role="dialog" aria-label="Сеансы">
+  <div class="sessions-head"><b>сеансы</b><button class="sessions-close" id="sessionsClose" type="button" aria-label="Закрыть">✕</button></div>
+  <div id="sessionsBody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const card = $("card");
+  const ghost = $("ghost");
+  const ghostCover = $("ghostCover");
+  const cover = $("cover");
+  const coverFallback = $("coverFallback");
+  const titleEl = $("title");
+  const artistEl = $("artist");
+  const albumEl = $("album");
+  const chipsEl = $("chips");
+  const playBtn = $("playBtn");
+  const previewLabel = $("previewLabel");
+  const audio = $("audio");
+  const likeBtn = $("likeBtn");
+  const dislikeBtn = $("dislikeBtn");
+  const undoBtn = $("undoBtn");
+  const likeCount = $("likeCount");
+  const dislikeCount = $("dislikeCount");
+  const totalCount = $("totalCount");
+  const badge = $("modelBadge");
+  const toastEl = $("toast");
+  const empty = $("empty");
+  const emptyText = $("emptyText");
+  const retryBtn = $("retryBtn");
+  const overlayLike = $("overlayLike");
+  const overlayNope = $("overlayNope");
+  const volInput = $("vol");
+  const volVal = $("volVal");
+
+  const probPill = document.createElement("span");
+  probPill.className = "prob cold";
+  probPill.textContent = "P(лайк) —";
+
+  const sessionsBtn = $("sessionsBtn");
+  const sessionsPanel = $("sessions");
+  const sessionsBody = $("sessionsBody");
+  const sessionsClose = $("sessionsClose");
+
+  const state = {
+    queue: [],
+    current: null,
+    stats: null,
+    busy: false,
+    pending: false,
+    filling: false,
+    sound: false,
+    recent: [],
+    volume: 0.35,
+  };
+
+  function clampVolume(value) {
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.35;
+  }
+
+  try {
+    const stored = parseFloat(localStorage.getItem("mt_volume"));
+    state.volume = clampVolume(stored);
+  } catch (err) { /* storage may be unavailable */ }
+  const initialPct = Math.round(state.volume * 100);
+  volInput.value = String(initialPct);
+  volVal.textContent = `${initialPct}%`;
+  audio.volume = state.volume;
+
+  let toastTimer = 0;
+  let drag = null;
+  let sessionsOpen = false;
+  let sessionsReq = 0;
+
+  async function api(path, options = {}) {
+    const response = await fetch(path, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+    let data = null;
+    try { data = await response.json(); } catch (err) { /* non-JSON error page */ }
+    if (!response.ok) {
+      const detail = data && (data.detail || data.error);
+      throw new Error(typeof detail === "string" ? detail : `HTTP ${response.status}`);
+    }
+    return data;
+  }
+
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 4000);
+  }
+
+  function fmtDuration(seconds) {
+    const total = Math.max(0, Math.round(Number(seconds) || 0));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+  }
+
+  function fmtCount(value) {
+    const n = Number(value) || 0;
+    if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(".0", "")}M`;
+    if (n >= 1000) return `${(n / 1000).toFixed(1).replace(".0", "")}k`;
+    return String(n);
+  }
+
+  function addChip(text) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = text;
+    chipsEl.appendChild(chip);
+  }
+
+  function probLabel(value) {
+    if (value == null || value === "") return null;
+    const p = Number(value);
+    if (!Number.isFinite(p)) return null;
+    const pct = Math.round(Math.min(1, Math.max(0, p)) * 100);
+    return pct > 0 ? `${pct}%` : "<1%";
+  }
+
+  function updateProbability(value) {
+    const label = probLabel(value);
+    probPill.textContent = label ? `P(лайк) ${label}` : "P(лайк) —";
+    probPill.classList.toggle("cold", !label);
+    probPill.title = label ? "оценка вероятности лайка" : "модель ещё не обучена";
+    chipsEl.appendChild(probPill);
+  }
+
+  function fmtSessionDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(date.getDate())}.${pad(date.getMonth() + 1)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function fmtRate(value) {
+    if (value == null || value === "") return "—";
+    const rate = Number(value);
+    if (!Number.isFinite(rate)) return "—";
+    return `${Math.round(Math.min(1, Math.max(0, rate)) * 100)}%`;
+  }
+
+  function sessionCell(text, className) {
+    const cell = document.createElement("span");
+    cell.className = className;
+    cell.textContent = text;
+    return cell;
+  }
+
+  function renderSessions(list, currentId) {
+    sessionsBody.innerHTML = "";
+    if (!Array.isArray(list) || !list.length) {
+      sessionsBody.appendChild(sessionCell("пока нет сеансов", "sessions-empty"));
+      return;
+    }
+    const head = document.createElement("div");
+    head.className = "sessions-row head";
+    ["дата", "свайпов", "♥", "✕", "P(лайк)"].forEach((label, index) => {
+      head.appendChild(sessionCell(label, index === 0 ? "sess-h" : "sess-h right"));
+    });
+    sessionsBody.appendChild(head);
+    for (const item of list) {
+      if (!item) continue;
+      const isCurrent = item.current === true || (currentId != null && item.session_id === currentId);
+      const row = document.createElement("div");
+      row.className = `sessions-row${isCurrent ? " current" : ""}`;
+      const dateCell = sessionCell(fmtSessionDate(item.last_at), "sess-date");
+      if (isCurrent) {
+        const tag = document.createElement("span");
+        tag.className = "sess-tag";
+        tag.textContent = "текущий";
+        dateCell.appendChild(tag);
+      }
+      row.appendChild(dateCell);
+      row.appendChild(sessionCell(String(item.swipes ?? 0), "sess-num"));
+      row.appendChild(sessionCell(String(item.likes ?? 0), "sess-num"));
+      row.appendChild(sessionCell(String(item.dislikes ?? 0), "sess-num"));
+      row.appendChild(sessionCell(fmtRate(item.like_rate), "sess-rate"));
+      sessionsBody.appendChild(row);
+    }
+  }
+
+  async function loadSessions() {
+    sessionsBody.innerHTML = "";
+    sessionsBody.appendChild(sessionCell("загрузка…", "sessions-empty"));
+    const requestId = ++sessionsReq;
+    try {
+      const data = await api("/api/sessions?limit=20");
+      if (requestId !== sessionsReq) return;
+      renderSessions(data && data.sessions, data && data.current_id);
+    } catch (err) {
+      if (requestId !== sessionsReq) return;
+      sessionsBody.innerHTML = "";
+      sessionsBody.appendChild(sessionCell("не удалось загрузить сеансы", "sessions-empty"));
+      toast(err.message || "Не удалось загрузить сеансы");
+    }
+  }
+
+  function setSessionsOpen(open) {
+    sessionsOpen = open;
+    sessionsPanel.classList.toggle("hidden", !open);
+    sessionsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) loadSessions();
+  }
+
+  sessionsBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setSessionsOpen(!sessionsOpen);
+  });
+  sessionsClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setSessionsOpen(false);
+  });
+  sessionsPanel.addEventListener("click", (event) => event.stopPropagation());
+  document.addEventListener("click", () => {
+    if (sessionsOpen) setSessionsOpen(false);
+  });
+
+  function updateStats(stats) {
+    if (!stats) return;
+    state.stats = stats;
+    likeCount.textContent = stats.likes ?? 0;
+    dislikeCount.textContent = stats.dislikes ?? 0;
+    totalCount.textContent = stats.total ?? 0;
+    const ready = !!stats.model_ready;
+    badge.textContent = ready ? "модель: учится" : "модель: холодный старт";
+    badge.classList.toggle("ready", ready);
+    if (stats.accuracy != null) {
+      badge.title = `CV accuracy ${(stats.accuracy * 100).toFixed(1)}% · ${stats.model_rows || 0} свайпов`;
+    } else {
+      badge.title = stats.model_rows
+        ? `данных для модели: ${stats.model_rows}`
+        : "нужно ≥ 30 свайпов для обучения";
+    }
+    undoBtn.disabled = !stats.total;
+  }
+
+  function stopAudio() {
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+    } catch (err) { /* ignore */ }
+  }
+
+  function maybeAutoplay() {
+    if (!state.sound || !state.current || !state.current.preview_url) return;
+    audio.play().catch(handlePlayError);
+  }
+
+  let previewRetried = false;
+
+  function previewSrc(track, refresh) {
+    return `/api/preview/${track.track_id}${refresh ? "?refresh=1" : ""}`;
+  }
+
+  function loadPreview(refresh) {
+    const track = state.current;
+    if (!track || !track.preview_url) return;
+    audio.src = previewSrc(track, refresh);
+    audio.load();
+  }
+
+  function handlePlayError(err) {
+    const name = (err && err.name) || "unknown";
+    if (name === "NotAllowedError") {
+      state.sound = false;
+      toast("браузер заблокировал автоплей — нажми ▶");
+      return;
+    }
+    if (name === "AbortError") {
+      if (audio.error && previewRetried) toast("не удалось загрузить превью");
+      return;
+    }
+    if (name === "NotSupportedError") {
+      if (!previewRetried) {
+        previewRetried = true;
+        loadPreview(true);
+        audio.play().catch(handlePlayError);
+      } else if (audio.error) {
+        toast("не удалось загрузить превью");
+      }
+      return;
+    }
+    toast(`не удалось воспроизвести: ${name}`);
+  }
+
+  function toggleAudio() {
+    const track = state.current;
+    if (!track || !track.preview_url) {
+      toast("У этого трека нет превью");
+      return;
+    }
+    if (audio.paused) {
+      audio.play()
+        .then(() => { state.sound = true; })
+        .catch(handlePlayError);
+    } else {
+      audio.pause();
+    }
+  }
+
+  function renderCard() {
+    const track = state.current;
+    const hasCard = !!track;
+    card.classList.toggle("hidden", !hasCard);
+    empty.classList.toggle("hidden", hasCard);
+
+    if (!hasCard) {
+      stopAudio();
+      const poolSize = state.stats && state.stats.pool_size;
+      emptyText.textContent = poolSize
+        ? "Нет доступных треков — попробуйте ещё раз."
+        : "Не удалось загрузить треки. Проверьте соединение и повторите.";
+      return;
+    }
+
+    card.style.transition = "none";
+    card.style.transform = "";
+    card.style.opacity = "1";
+    overlayLike.style.opacity = 0;
+    overlayNope.style.opacity = 0;
+
+    titleEl.textContent = track.title || "Без названия";
+    artistEl.textContent = track.artist || "Неизвестный исполнитель";
+    albumEl.textContent = track.album || "";
+    albumEl.classList.toggle("hidden", !track.album);
+
+    chipsEl.innerHTML = "";
+    addChip(track.genre && track.genre !== "unknown" ? track.genre : "жанр н/д");
+    if (track.release_year) addChip(String(track.release_year));
+    if (track.duration_sec) addChip(fmtDuration(track.duration_sec));
+    if (track.explicit) addChip("18+");
+    if (track.nb_fan) addChip(`${fmtCount(track.nb_fan)} фанатов`);
+    updateProbability(track.like_probability);
+
+    cover.style.display = "";
+    coverFallback.style.display = "none";
+    cover.onerror = () => {
+      cover.style.display = "none";
+      coverFallback.style.display = "flex";
+    };
+    cover.alt = track.title || "";
+    if (track.cover_url) {
+      cover.src = track.cover_url;
+    } else {
+      cover.removeAttribute("src");
+      cover.style.display = "none";
+      coverFallback.style.display = "flex";
+    }
+
+    const next = state.queue[0];
+    if (next) {
+      ghostCover.src = next.cover_url || "";
+      ghost.classList.remove("hidden");
+    } else {
+      ghost.classList.add("hidden");
+    }
+
+    stopAudio();
+    previewRetried = false;
+    audio.volume = state.volume;
+    playBtn.disabled = false;
+    if (track.preview_url) {
+      audio.src = previewSrc(track, false);
+      previewLabel.textContent = "превью 30 c";
+    } else {
+      audio.removeAttribute("src");
+      audio.load();
+      playBtn.disabled = true;
+      previewLabel.textContent = "нет превью";
+    }
+  }
+
+  async function fillQueue(target = 3) {
+    if (state.filling) return;
+    state.filling = true;
+    try {
+      while (state.queue.length < target) {
+        const need = Math.max(1, Math.min(5, target - state.queue.length));
+        const data = await api(`/api/cards?n=${need}`);
+        if (data.stats) updateStats(data.stats);
+        let added = 0;
+        for (const track of data.tracks || []) {
+          if (!track || track.track_id == null) continue;
+          if (state.current && track.track_id === state.current.track_id) continue;
+          if (state.queue.some((item) => item.track_id === track.track_id)) continue;
+          if (state.recent.includes(track.track_id)) continue;
+          state.queue.push(track);
+          added += 1;
+        }
+        if (!added) break;
+      }
+      if (!state.current && state.queue.length) {
+        state.current = state.queue.shift();
+        renderCard();
+      }
+    } catch (err) {
+      if (!state.current) emptyText.textContent = `Ошибка: ${err.message}`;
+      toast(err.message || "Ошибка сети");
+    } finally {
+      state.filling = false;
+    }
+  }
+
+  async function commit(decision) {
+    if (!state.current || state.busy || state.pending) return;
+    state.busy = true;
+    state.pending = true;
+    const track = state.current;
+    const liked = decision === 1;
+    const payload = {
+      track_id: track.track_id,
+      decision,
+      source: track.pick_source || "cold",
+      model_score: track.model_score ?? null,
+    };
+
+    state.recent.push(track.track_id);
+    if (state.recent.length > 80) state.recent.shift();
+
+    card.style.transition = "transform .26s ease, opacity .26s ease";
+    card.style.transform = liked
+      ? "translate(120%, -30px) rotate(22deg)"
+      : "translate(-120%, -30px) rotate(-22deg)";
+    card.style.opacity = "0";
+    stopAudio();
+
+    await new Promise((resolve) => setTimeout(resolve, 240));
+
+    state.current = state.queue.shift() || null;
+    state.busy = false;
+    renderCard();
+    if (state.sound) maybeAutoplay();
+    fillQueue(3);
+
+    try {
+      const data = await api("/api/swipe", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      if (data.stats) updateStats(data.stats);
+      fillQueue(3);
+    } catch (err) {
+      state.queue.unshift(track);
+      const idx = state.recent.lastIndexOf(track.track_id);
+      if (idx !== -1) state.recent.splice(idx, 1);
+      toast(`Свайп не сохранён: ${err.message}`);
+    } finally {
+      state.pending = false;
+    }
+  }
+
+  async function undo() {
+    if (state.busy || state.pending) return;
+    state.pending = true;
+    try {
+      const data = await api("/api/undo", { method: "POST" });
+      if (data.stats) updateStats(data.stats);
+      state.recent = [];
+      const restored = data.track;
+      if (restored) {
+        if (state.current && state.current.track_id !== restored.track_id) {
+          state.queue.unshift(state.current);
+        }
+        state.queue = state.queue.filter((item) => item.track_id !== restored.track_id);
+        state.current = restored;
+        renderCard();
+        fillQueue(3);
+      }
+      toast("Свайп отменён");
+    } catch (err) {
+      toast(err.message || "Нечего отменять");
+    } finally {
+      state.pending = false;
+    }
+  }
+
+  function endDrag(event) {
+    if (!drag || (event && event.pointerId !== drag.id)) return;
+    const dx = drag.dx;
+    drag = null;
+    if (Math.abs(dx) >= 100) {
+      commit(dx > 0 ? 1 : 0);
+      return;
+    }
+    card.style.transition = "transform .22s ease";
+    card.style.transform = "";
+    overlayLike.style.opacity = 0;
+    overlayNope.style.opacity = 0;
+  }
+
+  card.addEventListener("pointerdown", (event) => {
+    if (!state.current || state.busy || state.pending) return;
+    if (event.target.closest("button, audio, a")) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dy: 0 };
+    card.setPointerCapture(event.pointerId);
+    card.style.transition = "none";
+  });
+
+  card.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    drag.dx = event.clientX - drag.x;
+    drag.dy = event.clientY - drag.y;
+    const rotation = Math.max(-18, Math.min(18, drag.dx / 16));
+    card.style.transform = `translate(${drag.dx}px, ${drag.dy * 0.25}px) rotate(${rotation}deg)`;
+    overlayLike.style.opacity = Math.max(0, Math.min(1, drag.dx / 100));
+    overlayNope.style.opacity = Math.max(0, Math.min(1, -drag.dx / 100));
+  });
+
+  card.addEventListener("pointerup", endDrag);
+  card.addEventListener("pointercancel", endDrag);
+
+  likeBtn.addEventListener("click", () => commit(1));
+  dislikeBtn.addEventListener("click", () => commit(0));
+  undoBtn.addEventListener("click", undo);
+  playBtn.addEventListener("click", toggleAudio);
+  retryBtn.addEventListener("click", bootstrap);
+  volInput.addEventListener("input", () => {
+    state.volume = clampVolume(parseFloat(volInput.value) / 100);
+    const pct = Math.round(state.volume * 100);
+    volVal.textContent = `${pct}%`;
+    audio.volume = state.volume;
+    try { localStorage.setItem("mt_volume", String(state.volume)); } catch (err) { /* ignore */ }
+  });
+
+  audio.addEventListener("play", () => { playBtn.textContent = "❚❚"; });
+  audio.addEventListener("pause", () => { playBtn.textContent = "▶"; });
+  audio.addEventListener("ended", () => { playBtn.textContent = "▶"; });
+  audio.addEventListener("error", () => {
+    const track = state.current;
+    if (!track || !track.preview_url) return;
+    if (previewRetried) {
+      playBtn.disabled = true;
+      toast("не удалось загрузить превью");
+      return;
+    }
+    previewRetried = true;
+    loadPreview(true);
+    audio.play().catch(handlePlayError);
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "Escape" && sessionsOpen) {
+      setSessionsOpen(false);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      commit(0);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      commit(1);
+    } else if (event.key.toLowerCase() === "u") {
+      event.preventDefault();
+      undo();
+    } else if (event.code === "Space") {
+      const tag = event.target && event.target.tagName;
+      if (tag === "BUTTON" || tag === "INPUT" || tag === "TEXTAREA") return;
+      event.preventDefault();
+      toggleAudio();
+    }
+  });
+
+  async function bootstrap() {
+    card.classList.add("hidden");
+    empty.classList.remove("hidden");
+    emptyText.textContent = "Загружаем треки…";
+    await fillQueue(3);
+    if (!state.current) state.current = state.queue.shift() || null;
+    renderCard();
+    if (!state.current) {
+      await fillQueue(3);
+      if (!state.current) {
+        state.current = state.queue.shift() || null;
+        renderCard();
+      }
+    }
+  }
+
+  bootstrap();
+})();
+</script>
+</body>
+</html>
