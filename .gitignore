@@ -1,6 +1,59 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ---------- Caches ----------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+
+# ---------- Secrets / env ----------
+.env
+*.env
+!.env.example
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---------- Project-specific ----------
+# Calculator_deadlock
 Calculator_deadlock/ability_data/
+
+# Demos_nlyticds
 Demos_nlyticds/exports/
-"FilmFindMoment/o.mkv" 
-read_deadlock_build/_deadlock_protos
-bot_podbor/.env
-Steam_Lib/.env
+
+# build_winrate_predict
+build_winrate_predict/data/
+build_winrate_predict/models/
+
+# predit_role_hero_deadlock
+predit_role_hero_deadlock/out/
+predit_role_hero_deadlock/.old/
+
+# read_deadlock_build
+read_deadlock_build/_deadlock_protos/
+
+# GenshinTracker
+GenshinTracker/data/
+
+# Music_Suggest
+Music_Suggest/downloads/
+Music_Suggest/.cache/
+
+# Large media inputs
+FilmFindMoment/o.mkv
+Video_Frame_mult/inp.mkv
+
+read_deadlock_build\convert
