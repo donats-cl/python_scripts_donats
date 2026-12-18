@@ -1,12 +1,12 @@
 import numpy as np
 import polars as pl
-from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.neighbors import NearestNeighbors
-from sklearn.metrics import classification_report, accuracy_score
+from sklearn.preprocessing import StandardScaler
 
 
 class DeadlockMLEngine:
@@ -55,12 +55,12 @@ class DeadlockMLEngine:
         self.pca = None
         self.rf_classifier = None
         self.knn = None
-        
+
         # Convert Polars numerical columns to numpy array
         self.X_raw = self.df.select(self.FEATURE_COLS).to_numpy()
         self.X_scaled = self.scaler.fit_transform(self.X_raw)
         self.hero_names = self.df.select("hero").to_series().to_list()
-        
+
         if "true_role" in self.df.columns:
             self.y_true = self.df.select("true_role").to_series().to_list()
         else:
@@ -74,10 +74,12 @@ class DeadlockMLEngine:
         cluster_labels = self._map_clusters_to_roles(cluster_ids)
         role_names = [cluster_labels[cid] for cid in cluster_ids]
 
-        self.df = self.df.with_columns([
-            pl.Series("cluster_id", cluster_ids),
-            pl.Series("cluster_role", role_names),
-        ])
+        self.df = self.df.with_columns(
+            [
+                pl.Series("cluster_id", cluster_ids),
+                pl.Series("cluster_role", role_names),
+            ]
+        )
         return self.df
 
     def _map_clusters_to_roles(self, cluster_ids: np.ndarray) -> dict[int, str]:
@@ -86,20 +88,36 @@ class DeadlockMLEngine:
         stats_by_cluster = []
 
         for cid in range(n_clusters):
-            mask = (cluster_ids == cid)
+            mask = cluster_ids == cid
             sub_raw = self.X_raw[mask]
-            stats_by_cluster.append({
-                "cid": cid,
-                "avg_hp": float(np.mean(sub_raw[:, self.FEATURE_COLS.index("health_base")])),
-                "avg_dps": float(np.mean(sub_raw[:, self.FEATURE_COLS.index("dps")])),
-                "avg_ammo": float(np.mean(sub_raw[:, self.FEATURE_COLS.index("ammo")])),
-                "avg_mobility": float(np.mean(sub_raw[:, self.FEATURE_COLS.index("mobility_score")])),
-                "avg_heavy_melee": float(np.mean(sub_raw[:, self.FEATURE_COLS.index("heavy_melee_base")])),
-            })
+            stats_by_cluster.append(
+                {
+                    "cid": cid,
+                    "avg_hp": float(
+                        np.mean(sub_raw[:, self.FEATURE_COLS.index("health_base")])
+                    ),
+                    "avg_dps": float(
+                        np.mean(sub_raw[:, self.FEATURE_COLS.index("dps")])
+                    ),
+                    "avg_ammo": float(
+                        np.mean(sub_raw[:, self.FEATURE_COLS.index("ammo")])
+                    ),
+                    "avg_mobility": float(
+                        np.mean(sub_raw[:, self.FEATURE_COLS.index("mobility_score")])
+                    ),
+                    "avg_heavy_melee": float(
+                        np.mean(sub_raw[:, self.FEATURE_COLS.index("heavy_melee_base")])
+                    ),
+                }
+            )
 
         sorted_by_hp = sorted(stats_by_cluster, key=lambda x: x["avg_hp"], reverse=True)
-        sorted_by_dps = sorted(stats_by_cluster, key=lambda x: x["avg_dps"] * x["avg_ammo"], reverse=True)
-        sorted_by_mob = sorted(stats_by_cluster, key=lambda x: x["avg_mobility"], reverse=True)
+        sorted_by_dps = sorted(
+            stats_by_cluster, key=lambda x: x["avg_dps"] * x["avg_ammo"], reverse=True
+        )
+        sorted_by_mob = sorted(
+            stats_by_cluster, key=lambda x: x["avg_mobility"], reverse=True
+        )
 
         assigned_roles = {}
         assigned_cids = set()
@@ -132,11 +150,13 @@ class DeadlockMLEngine:
         """Computes 2D PCA for visual representation and variance analysis."""
         self.pca = PCA(n_components=n_components, random_state=42)
         X_pca = self.pca.fit_transform(self.X_scaled)
-        
-        self.df = self.df.with_columns([
-            pl.Series("pca_1", X_pca[:, 0]),
-            pl.Series("pca_2", X_pca[:, 1]),
-        ])
+
+        self.df = self.df.with_columns(
+            [
+                pl.Series("pca_1", X_pca[:, 0]),
+                pl.Series("pca_2", X_pca[:, 1]),
+            ]
+        )
         return X_pca, self.pca.explained_variance_ratio_
 
     def train_role_classifier(self) -> dict:
@@ -145,11 +165,13 @@ class DeadlockMLEngine:
         Computes Stratified K-Fold Cross-Validation and Feature Importances.
         """
         if self.y_true is None:
-            raise ValueError("Ground truth roles ('true_role') not present in DataFrame.")
+            raise ValueError(
+                "Ground truth roles ('true_role') not present in DataFrame."
+            )
 
         y = np.array(self.y_true)
         skf = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
-        
+
         rf = RandomForestClassifier(n_estimators=150, max_depth=6, random_state=42)
         cv_scores = cross_val_score(rf, self.X_scaled, y, cv=skf, scoring="accuracy")
 
@@ -160,26 +182,30 @@ class DeadlockMLEngine:
         train_acc = float(accuracy_score(y, y_pred))
 
         importances = dict(zip(self.FEATURE_COLS, rf.feature_importances_))
-        sorted_importances = dict(sorted(importances.items(), key=lambda x: x[1], reverse=True))
+        sorted_importances = dict(
+            sorted(importances.items(), key=lambda x: x[1], reverse=True)
+        )
 
-        self.df = self.df.with_columns([
-            pl.Series("predicted_true_role", y_pred)
-        ])
+        self.df = self.df.with_columns([pl.Series("predicted_true_role", y_pred)])
 
         return {
             "train_accuracy": train_acc,
             "cv_accuracy_mean": float(np.mean(cv_scores)),
             "cv_accuracy_std": float(np.std(cv_scores)),
             "feature_importances": sorted_importances,
-            "report": classification_report(y, y_pred, output_dict=True)
+            "report": classification_report(y, y_pred, output_dict=True),
         }
 
     def fit_similarity_engine(self):
         """Initializes Nearest Neighbors model for hero recommendation."""
-        self.knn = NearestNeighbors(n_neighbors=len(self.hero_names), metric="euclidean")
+        self.knn = NearestNeighbors(
+            n_neighbors=len(self.hero_names), metric="euclidean"
+        )
         self.knn.fit(self.X_scaled)
 
-    def find_similar_heroes(self, hero_name: str, top_n: int = 5) -> list[tuple[str, str, float]]:
+    def find_similar_heroes(
+        self, hero_name: str, top_n: int = 5
+    ) -> list[tuple[str, str, float]]:
         """Finds top N most stat-similar heroes for a given existing hero."""
         if self.knn is None:
             self.fit_similarity_engine()
@@ -191,7 +217,9 @@ class DeadlockMLEngine:
             hero_name = matches[0]
 
         idx = self.hero_names.index(hero_name)
-        distances, indices = self.knn.kneighbors([self.X_scaled[idx]], n_neighbors=top_n + 1)
+        distances, indices = self.knn.kneighbors(
+            [self.X_scaled[idx]], n_neighbors=top_n + 1
+        )
 
         results = []
         for dist, i in zip(distances[0][1:], indices[0][1:]):
@@ -207,7 +235,9 @@ class DeadlockMLEngine:
         hp_scale = custom_stats.get("health_scale", 40.0)
         dps = custom_stats.get("dps", 55.0)
         ammo = custom_stats.get("ammo", 20.0)
-        b_dmg_b = custom_stats.get("bullet_damage_base", custom_stats.get("bullet_damage", 10.0))
+        b_dmg_b = custom_stats.get(
+            "bullet_damage_base", custom_stats.get("bullet_damage", 10.0)
+        )
         b_dmg_s = custom_stats.get("bullet_damage_scale", 0.5)
         heavy_b = custom_stats.get("heavy_melee_base", 116.0)
         heavy_s = custom_stats.get("heavy_melee_scale", 3.5)
@@ -232,7 +262,8 @@ class DeadlockMLEngine:
             "heavy_melee_lvl10": heavy_b + heavy_s * 10,
             "clip_damage_potential": ammo * b_dmg_b,
             "mobility_score": move_sp + sprint_sp + (dash_sp / 5.0),
-            "effective_hp_base": hp * (1.0 + custom_stats.get("bullet_resist_base", 0.0) / 100.0),
+            "effective_hp_base": hp
+            * (1.0 + custom_stats.get("bullet_resist_base", 0.0) / 100.0),
             "dps_to_hp_ratio": dps / (hp + 1.0),
         }
 
@@ -272,14 +303,10 @@ class DeadlockMLEngine:
         for dist, i in zip(distances[0], indices[0]):
             name = self.hero_names[i]
             role = self.y_true[i] if self.y_true else "N/A"
-            similar_heroes.append({
-                "hero": name,
-                "role": role,
-                "distance": float(dist)
-            })
+            similar_heroes.append({"hero": name, "role": role, "distance": float(dist)})
 
         return {
             "predicted_role": pred_role,
             "probabilities": prob_dict,
-            "similar_heroes": similar_heroes
+            "similar_heroes": similar_heroes,
         }

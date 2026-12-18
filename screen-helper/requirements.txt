@@ -1,0 +1,5 @@
+google-genai
+mss
+Pillow
+keyboard
+pyttsx3

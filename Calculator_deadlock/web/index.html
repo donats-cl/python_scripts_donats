@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock Damage Calculator</title>
+<style>
+  :root {
+    --bg: #14161a; --panel: #1d2128; --panel2: #262b34; --border: #333a45;
+    --text: #e6e9ee; --muted: #939caa; --accent: #e9a23b;
+    --weapon: #e07b39; --vitality: #4caf6d; --spirit: #9b6be8; --red: #e5534b; --green: #4caf6d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", Tahoma, sans-serif; }
+  header { padding: 14px 22px; border-bottom: 1px solid var(--border); font-size: 20px; font-weight: 600; }
+  header span { color: var(--accent); }
+  .wrap { display: grid; grid-template-columns: minmax(420px, 1.15fr) minmax(360px, 1fr); gap: 16px; padding: 16px 22px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  label { color: var(--muted); font-size: 12px; display: block; margin-bottom: 3px; }
+  select, input[type=number], input[type=text] {
+    width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 5px; padding: 6px 8px; font: inherit; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+  button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #1a1408; font-weight: 600; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+  .row > * { flex: 1; min-width: 90px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+  .slot { min-height: 62px; border: 1px dashed var(--border); border-radius: 6px; padding: 6px 7px; background: var(--panel2); position: relative; font-size: 12px; }
+  .slot.empty { display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer; font-size: 20px; }
+  .slot.empty:hover { border-color: var(--accent); color: var(--accent); }
+  .slot .s-name { font-weight: 600; padding-right: 16px; word-break: break-word; }
+  .slot .s-meta { color: var(--muted); margin-top: 3px; }
+  .slot .s-del { position: absolute; right: 4px; top: 2px; border: none; background: none; color: var(--muted); font-size: 15px; padding: 0 3px; }
+  .slot .s-del:hover { color: var(--red); }
+  .tabbtn { font-size: 11px; padding: 1px 5px; border-radius: 3px; color: #111; font-weight: 700; margin-right: 4px; }
+  .weapon .tabbtn, .tag.weapon { background: var(--weapon); }
+  .vitality .tabbtn, .tag.vitality { background: var(--vitality); }
+  .spirit .tabbtn, .tag.spirit { background: var(--spirit); color: #fff; }
+  .slot.weapon { border-style: solid; border-color: var(--weapon); }
+  .slot.vitality { border-style: solid; border-color: var(--vitality); }
+  .slot.spirit { border-style: solid; border-color: var(--spirit); }
+  .picker { border: 1px solid var(--accent); border-radius: 6px; background: var(--panel2); margin-bottom: 10px; display: none; }
+  .picker.open { display: block; }
+  .picker .p-head { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid var(--border); }
+  .picker .p-list { max-height: 320px; overflow-y: auto; padding: 4px; }
+  .p-group { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 6px 3px; }
+  .p-item { display: flex; justify-content: space-between; gap: 8px; padding: 5px 7px; border-radius: 4px; cursor: pointer; border-left: 3px solid transparent; }
+  .p-item:hover { background: #2f3641; }
+  .p-item.weapon { border-left-color: var(--weapon); }
+  .p-item.vitality { border-left-color: var(--vitality); }
+  .p-item.spirit { border-left-color: var(--spirit); }
+  .p-item .p-cost { color: var(--accent); white-space: nowrap; }
+  .total { display: flex; justify-content: space-between; color: var(--muted); margin: 6px 0 10px; }
+  .total b { color: var(--text); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+  .card .c-label { color: var(--muted); font-size: 11px; }
+  .card .c-val { font-size: 17px; font-weight: 600; margin-top: 2px; }
+  .ab-list { margin: 0; padding: 0; list-style: none; }
+  .ab-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .ab-list li:last-child { border-bottom: none; }
+  .problems { color: var(--red); margin: 8px 0 0; padding-left: 18px; }
+  .status { min-height: 18px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .status.err { color: var(--red); }
+  .status.ok { color: var(--green); }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.cmp th, table.cmp td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+  table.cmp th:first-child, table.cmp td:first-child { text-align: left; color: var(--muted); }
+  table.cmp .win { color: var(--green); font-weight: 700; }
+  .cmp-banner { margin: 0 0 10px; font-size: 15px; }
+  .cmp-banner b { color: var(--accent); }
+  .hidden { display: none; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>Deadlock <span>Damage Calculator</span></header>
+<div class="wrap">
+  <div>
+    <div class="panel">
+      <h2>Герой и предметы</h2>
+      <label for="hero">Герой</label>
+      <select id="hero"></select>
+      <div style="height:10px"></div>
+      <div id="slots" class="slots"></div>
+      <div id="picker" class="picker">
+        <div class="p-head">
+          <input id="pSearch" type="text" placeholder="Поиск предмета...">
+          <button id="pClose" type="button">Закрыть</button>
+        </div>
+        <div id="pTitle" style="padding:0 10px 6px;color:var(--muted);font-size:12px"></div>
+        <div id="pList" class="p-list"></div>
+      </div>
+      <div class="total"><span>Стоимость сборки</span><b id="totalCost">0</b></div>
+      <div class="row">
+        <div><label for="budget">Бюджет</label><input id="budget" type="number" min="0" step="100" value="3000"></div>
+        <div><label for="quality">Качество: <b id="qualityVal">5</b></label><input id="quality" type="range" min="1" max="10" step="1" value="5" style="width:100%"></div>
+        <div style="flex:2"><button id="btnOpt" type="button" style="width:100%">Оптимизировать под бюджет</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Противник</h2>
+      <div class="grid2">
+        <div><label for="eBullet">Пулевой DPS врага</label><input id="eBullet" type="number" value="300" step="10"></div>
+        <div><label for="eSpirit">Духовный DPS врага</label><input id="eSpirit" type="number" value="100" step="10"></div>
+        <div><label for="eBulletRes">Сопр. пулям врага, %</label><input id="eBulletRes" type="number" value="0" step="1"></div>
+        <div><label for="eSpiritRes">Сопр. духу врага, %</label><input id="eSpiritRes" type="number" value="0" step="1"></div>
+        <div><label for="eHp">HP врага</label><input id="eHp" type="number" value="1000" step="50" min="0"></div>
+        <div><label for="eDist">Дистанция, м</label><input id="eDist" type="number" value="0" step="1" min="0"></div>
+        <div><label for="eHeadshot">Хедшот</label><input id="eHeadshot" type="checkbox" style="width:auto;margin-top:8px"></div>
+        <div><label for="eMelee">Ближний бой (мили)</label><input id="eMelee" type="checkbox" style="width:auto;margin-top:8px"></div>
+      </div>
+      <div style="height:10px"></div>
+      <label for="ability">Способность</label>
+      <select id="ability"><option value="">—</option><option value="all">all (все сигнатурные)</option></select>
+    </div>
+    <div class="panel">
+      <h2>Билд врага</h2>
+      <div class="row">
+        <div style="flex:1"><label for="eHero">Герой врага</label><select id="eHero"></select></div>
+      </div>
+      <div style="height:8px"></div>
+      <label>Предметы врага</label>
+      <div id="eSlots" class="slots"></div>
+      <div class="total"><span>Стоимость билда врага</span><b id="eCost">0</b></div>
+      <button id="eFill" class="primary" type="button" style="width:100%">Подставить в «Противник»</button>
+      <div id="eInfo" class="status" style="margin-top:8px"></div>
+    </div>
+    <div class="panel">
+      <h2>Действия</h2>
+      <div class="row">
+        <button id="btnCalc" class="primary" type="button">Посчитать</button>
+        <button id="btnA" type="button">Запомнить как A</button>
+        <button id="btnB" type="button">Запомнить как B</button>
+        <button id="btnCmp" type="button">Сравнить A/B</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel" id="resultsPanel">
+      <h2>Результат</h2>
+      <div id="results"><span style="color:var(--muted)">Нажмите «Посчитать»</span></div>
+    </div>
+    <div class="panel" id="comparePanel">
+      <h2>Сравнение A / B</h2>
+      <div id="compare"><span style="color:var(--muted)">Запомните A и B, затем «Сравнить A/B»</span></div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SLOT_NAMES = { weapon: "Оружие", vitality: "Живучесть", spirit: "Дух" };
+const SLOT_ORDER = ["weapon", "vitality", "spirit"];
+const SLOT_CSS = { weapon: "weapon", vitality: "vitality", spirit: "spirit" };
+const MAX_ITEMS = 12;
+
+const state = {
+  heroes: [],
+  items: [],
+  itemsByName: new Map(),
+  abilities: [],
+  build: [],       // array of item objects, max 12
+  eBuild: [],      // enemy build items (derives enemy DPS + resists)
+  activeEnabled: new Set(),  // names of active items whose active effect is ON
+  savedA: null,
+  savedB: null,
+  pickerOpen: false,
+  pickerTarget: "player",  // "player" | "enemy"
+  busy: false,
+};
+
+function setStatus(text, kind) {
+  const el = $("status");
+  el.textContent = text || "";
+  el.className = "status" + (kind ? " " + kind : "");
+}
+
+async function api(path, body) {
+  const opts = body === undefined
+    ? { method: "GET" }
+    : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const res = await fetch(path, opts);
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) {
+    let detail = data && data.detail;
+    if (Array.isArray(detail)) detail = detail.map((d) => (d.msg || JSON.stringify(d))).join("; ");
+    throw new Error(detail || ("HTTP " + res.status));
+  }
+  return data;
+}
+
+// ---------- init
+
+async function init() {
+  try {
+    const [heroes, items] = await Promise.all([api("/api/heroes"), api("/api/items")]);
+    state.heroes = heroes;
+    state.items = items;
+    items.forEach((it) => state.itemsByName.set(it.name, it));
+    const sel = $("hero");
+    sel.innerHTML = "";
+    heroes.forEach((h) => {
+      const o = document.createElement("option");
+      o.value = h.name;
+      o.textContent = h.name + (h.hero_type ? " (" + h.hero_type + ")" : "");
+      sel.appendChild(o);
+    });
+    const infernus = heroes.find((h) => h.name === "Infernus");
+    if (infernus) sel.value = infernus.name;
+    const eSel = $("eHero");
+    eSel.innerHTML = "";
+    heroes.forEach((h) => {
+      const o = document.createElement("option");
+      o.value = h.name;
+      o.textContent = h.name + (h.hero_type ? " (" + h.hero_type + ")" : "");
+      eSel.appendChild(o);
+    });
+    const shiv = heroes.find((h) => h.name === "Shiv");
+    if (shiv) eSel.value = shiv.name;
+    await loadAbilities();
+    renderSlots();
+    renderSlots("enemy");
+    setStatus("Загружено: " + heroes.length + " героев, " + items.length + " предметов", "ok");
+  } catch (err) {
+    setStatus("Ошибка загрузки: " + err.message, "err");
+  }
+}
+
+async function loadAbilities() {
+  const hero = $("hero").value;
+  const sel = $("ability");
+  const prev = sel.value;
+  state.abilities = hero ? await api("/api/abilities?hero=" + encodeURIComponent(hero)) : [];
+  sel.innerHTML = "";
+  const none = document.createElement("option"); none.value = ""; none.textContent = "—"; sel.appendChild(none);
+  const all = document.createElement("option"); all.value = "all"; all.textContent = "все способности (" + state.abilities.length + ")"; sel.appendChild(all);
+  state.abilities.forEach((ab) => {
+    const o = document.createElement("option");
+    o.value = ab.name;
+    o.textContent = ab.name + (ab.cooldown ? " (кд " + ab.cooldown + "с)" : "");
+    sel.appendChild(o);
+  });
+  if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+  else sel.value = "all";
+}
+
+// ---------- build slots
+
+function renderSlots(target) {
+  const isEnemy = target === "enemy";
+  const list = isEnemy ? state.eBuild : state.build;
+  const root = $(isEnemy ? "eSlots" : "slots");
+  root.innerHTML = "";
+  for (let i = 0; i < MAX_ITEMS; i++) {
+    const it = list[i];
+    if (!it) {
+      const d = document.createElement("div");
+      d.className = "slot empty";
+      d.textContent = "+";
+      d.title = "Добавить предмет";
+      d.addEventListener("click", () => openPicker(target));
+      root.appendChild(d);
+      continue;
+    }
+    const d = document.createElement("div");
+    d.className = "slot " + (SLOT_CSS[it.slot] || "");
+    const name = document.createElement("div"); name.className = "s-name"; name.textContent = it.name;
+    const meta = document.createElement("div"); meta.className = "s-meta";
+    meta.innerHTML = '<span class="tabbtn">T' + it.tier + "</span>" + it.cost;
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "s-del"; del.textContent = "×"; del.title = "Убрать";
+    del.addEventListener("click", (e) => { e.stopPropagation(); removeItem(i, target); });
+    d.append(name, meta, del);
+    if (!isEnemy && it.is_active) {
+      const on = state.activeEnabled.has(it.name);
+      const tgl = document.createElement("label");
+      tgl.style.cssText = "display:flex;gap:4px;align-items:center;margin-top:4px;cursor:pointer;color:" + (on ? "var(--accent)" : "var(--muted)");
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = on; cb.style.width = "auto";
+      cb.addEventListener("click", (e) => e.stopPropagation());
+      cb.addEventListener("change", () => {
+        if (cb.checked) state.activeEnabled.add(it.name); else state.activeEnabled.delete(it.name);
+        renderSlots("player");
+      });
+      const t = document.createElement("span"); t.textContent = "активка";
+      tgl.append(cb, t);
+      d.appendChild(tgl);
+    }
+    root.appendChild(d);
+  }
+  const total = list.reduce((s, it) => s + it.cost, 0);
+  $(isEnemy ? "eCost" : "totalCost").textContent = total;
+}
+
+function conflictWithBuild(item, list) {
+  for (const b of (list || state.build)) {
+    if ((item.components || []).includes(b.name)) return b.name;
+    if ((b.components || []).includes(item.name)) return b.name;
+  }
+  return null;
+}
+
+function addItem(item, target) {
+  const isEnemy = target === "enemy";
+  const list = isEnemy ? state.eBuild : state.build;
+  if (list.length >= MAX_ITEMS) { setStatus("Максимум " + MAX_ITEMS + " предметов", "err"); return; }
+  if (list.some((it) => it.id === item.id)) { setStatus("«" + item.name + "» уже в " + (isEnemy ? "билде врага" : "сборке"), "err"); return; }
+  const conflict = conflictWithBuild(item, list);
+  if (conflict) { setStatus("«" + item.name + "» нельзя с «" + conflict + "» (компонент)", "err"); return; }
+  list.push(item);
+  renderSlots(target);
+  setStatus((isEnemy ? "Врагу добавлено: " : "Добавлено: ") + item.name, "");
+  if (list.length >= MAX_ITEMS) closePicker(); else renderPicker();
+}
+
+function removeItem(index, target) {
+  const isEnemy = target === "enemy";
+  const list = isEnemy ? state.eBuild : state.build;
+  const [it] = list.splice(index, 1);
+  if (it && !isEnemy) state.activeEnabled.delete(it.name);
+  renderSlots(target);
+  if (it) setStatus("Убрано: " + it.name, "");
+  if (state.pickerOpen) renderPicker();
+}
+
+// ---------- picker
+
+function openPicker(target) {
+  state.pickerTarget = target === "enemy" ? "enemy" : "player";
+  state.pickerOpen = true;
+  $("picker").classList.add("open");
+  $("pSearch").value = "";
+  renderPicker();
+  $("picker").scrollIntoView({ block: "nearest" });
+  $("pSearch").focus();
+}
+
+function closePicker() {
+  state.pickerOpen = false;
+  $("picker").classList.remove("open");
+}
+
+function renderPicker() {
+  const list = $("pList");
+  const q = $("pSearch").value.trim().toLowerCase();
+  const isEnemy = state.pickerTarget === "enemy";
+  const current = isEnemy ? state.eBuild : state.build;
+  const owned = new Set(current.map((it) => it.id));
+  $("pTitle").textContent = isEnemy
+    ? "Предмет в билд врага: " + ($("eHero").value || "—")
+    : "Предмет в свою сборку";
+  list.innerHTML = "";
+  let shown = 0;
+  for (const slot of SLOT_ORDER) {
+    const group = state.items
+      .filter((it) => it.slot === slot && !owned.has(it.id) && (!q || it.name.toLowerCase().includes(q)))
+      .sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name));
+    if (!group.length) continue;
+    const head = document.createElement("div");
+    head.className = "p-group";
+    head.textContent = SLOT_NAMES[slot] + " (" + group.length + ")";
+    list.appendChild(head);
+    group.forEach((it) => {
+      const row = document.createElement("div");
+      row.className = "p-item " + SLOT_CSS[slot];
+      row.title = it.tier + " тир, " + it.cost + (it.stats && Object.keys(it.stats).length ? " | " + Object.entries(it.stats).map(([k, v]) => k + "=" + v).join(", ") : "");
+      const conflict = conflictWithBuild(it, current);
+      if (conflict) row.style.opacity = "0.45";
+      const nm = document.createElement("span");
+      nm.textContent = it.name + " · T" + it.tier + (it.is_active ? " · активный" : "") + (conflict ? " ⛔ нельзя с " + conflict : "");
+      const cost = document.createElement("span");
+      cost.className = "p-cost"; cost.textContent = it.cost;
+      row.append(nm, cost);
+      row.addEventListener("click", () => addItem(it, state.pickerTarget));
+      list.appendChild(row);
+      shown++;
+    });
+  }
+  if (!shown) {
+    const empty = document.createElement("div");
+    empty.className = "p-group";
+    empty.textContent = "Ничего не найдено";
+    list.appendChild(empty);
+  }
+}
+
+// ---------- enemy build (derives enemy DPS + resists)
+
+async function fillEnemy() {
+  const hero = $("eHero").value;
+  if (!hero) { setStatus("Выберите героя врага", "err"); return; }
+  setStatus("Считаю билд врага...", "");
+  const data = await api("/api/enemy", {
+    hero,
+    items: state.eBuild.map((it) => it.name),
+  });
+  $("eBullet").value = Math.round(data.bullet_dps * 10) / 10;
+  $("eSpirit").value = Math.round(data.spirit_dps * 10) / 10;
+  $("eBulletRes").value = Math.round(data.bullet_resist_pct * 10) / 10;
+  $("eSpiritRes").value = Math.round(data.spirit_resist_pct * 10) / 10;
+  $("eHp").value = Math.round(data.max_hp);
+  $("eInfo").className = "status ok";
+  $("eInfo").textContent = data.hero + " · " + (data.items.join(", ") || "без предметов") +
+    " · " + data.cost + " душ, ур. " + data.level + ", HP " + Math.round(data.max_hp) +
+    " · оружие " + fmt(data.bullet_dps) + " / способности " + fmt(data.spirit_dps) +
+    " · сопр. " + fmt(data.bullet_resist_pct) + "% / " + fmt(data.spirit_resist_pct) + "%";
+  setStatus("Билд врага подставлен: " + data.hero, "ok");
+  if (state.build.length) await calculate();
+}
+
+// ---------- API payloads
+
+function enemyPayload() {
+  return {
+    bullet_dps: Number($("eBullet").value) || 0,
+    spirit_dps: Number($("eSpirit").value) || 0,
+    bullet_resist_pct: Number($("eBulletRes").value) || 0,
+    spirit_resist_pct: Number($("eSpiritRes").value) || 0,
+    hp: Number($("eHp").value) || 0,
+    distance_m: Number($("eDist").value) || 0,
+    headshot: $("eHeadshot").checked,
+    melee: $("eMelee").checked,
+  };
+}
+
+function buildNames() { return state.build.map((it) => it.name); }
+
+function activeList() {
+  return [...state.activeEnabled].filter((n) => state.build.some((it) => it.name === n));
+}
+
+function abilityChoice() {
+  const v = $("ability").value;
+  return v ? v : "none";
+}
+
+async function withBusy(fn) {
+  if (state.busy) return;
+  state.busy = true;
+  try { await fn(); } catch (err) { setStatus("Ошибка: " + err.message, "err"); } finally { state.busy = false; }
+}
+
+// ---------- calculate
+
+function fmt(v, digits) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "—";
+  if (!Number.isFinite(v)) return "∞";
+  return Number(v).toFixed(digits === undefined ? 1 : digits);
+}
+
+const STAT_CARDS = [
+  ["weapon_dps", "DPS оружия", 1],
+  ["spirit_dps", "DPS способностей", 1],
+  ["total_dps", "Общий DPS", 1],
+  ["hp", "HP + барьер", 0],
+  ["ehp_bullet", "EHP против пуль", 0],
+  ["ehp_spirit", "EHP против духа", 0],
+  ["heal_total", "Лечение за бой", 0],
+  ["time_alive", "Время жизни, с", 1],
+  ["damage_dealt", "Урон до смерти врага", 0],
+  ["time_to_kill", "Убийство врага, с", 1],
+  ["total_damage", "Суммарный урон за бой", 0],
+  ["cost", "Стоимость", 0],
+];
+
+function renderResults(data) {
+  const c = data.combat, s = data.stats, b = data.build;
+  const values = {
+    weapon_dps: c.weapon_dps, spirit_dps: c.spirit_dps, total_dps: c.total_dps,
+    hp: s.max_hp + s.barrier, ehp_bullet: c.ehp_bullet, ehp_spirit: c.ehp_spirit,
+    heal_total: c.heal_total,
+    time_alive: c.time_alive, total_damage: c.total_damage, cost: b.cost,
+    damage_dealt: c.damage_dealt, time_to_kill: c.time_to_kill,
+  };
+  const root = $("results");
+  root.innerHTML = "";
+  const cards = document.createElement("div");
+  cards.className = "cards";
+  STAT_CARDS.forEach(([key, label, digits]) => {
+    const d = document.createElement("div");
+    d.className = "card";
+    const l = document.createElement("div"); l.className = "c-label"; l.textContent = label;
+    const v = document.createElement("div"); v.className = "c-val"; v.textContent = fmt(values[key], digits);
+    d.append(l, v);
+    cards.appendChild(d);
+  });
+  root.appendChild(cards);
+
+  const sub = document.createElement("div");
+  sub.style.color = "var(--muted)";
+  sub.style.fontSize = "12px";
+  sub.style.marginBottom = "8px";
+  sub.textContent = b.hero + ": " + (b.items.length ? b.items.join(", ") : "без предметов") +
+    " | входящий DPS " + fmt(c.incoming_dps) + ", лечение " + fmt(c.healing_per_s) +
+    ", чистый урон " + fmt(c.net_incoming_dps);
+  root.appendChild(sub);
+
+  if (data.abilities && data.abilities.length) {
+    const h = document.createElement("h2"); h.textContent = "Способности";
+    root.appendChild(h);
+    const ul = document.createElement("ul"); ul.className = "ab-list";
+    data.abilities.forEach((ab) => {
+      const li = document.createElement("li");
+      const n = document.createElement("span"); n.textContent = ab.name;
+      const r = document.createElement("span");
+      r.textContent = "удар " + fmt(ab.hit) + " · кд " + fmt(ab.cooldown, 2) + "с · DPS " + fmt(ab.dps);
+      li.append(n, r);
+      ul.appendChild(li);
+    });
+    root.appendChild(ul);
+  }
+
+  const issues = [];
+  (b.problems || []).forEach((p) => issues.push("Сборка: " + p));
+  (data.warnings || []).forEach((w) => { if (!(b.problems || []).includes(w)) issues.push(w); });
+  if (issues.length) {
+    const ul = document.createElement("ul"); ul.className = "problems";
+    issues.forEach((t) => { const li = document.createElement("li"); li.textContent = "! " + t; ul.appendChild(li); });
+    root.appendChild(ul);
+  }
+}
+
+async function calculate() {
+  if (!state.build.length) { setStatus("Сборка пуста — добавьте предметы", "err"); return; }
+  setStatus("Считаю...", "");
+  const body = {
+    hero: $("hero").value,
+    items: buildNames(),
+    active_enabled: activeList(),
+    enemy: enemyPayload(),
+    ability: abilityChoice(),
+    max_fight_time: 60,
+  };
+  const data = await api("/api/calculate", body);
+  renderResults(data);
+  setStatus("Готово: " + data.build.hero + ", " + data.build.items.length + " предм.", "ok");
+}
+
+function snapshot() {
+  if (!state.build.length) { setStatus("Сборка пуста — нечего запоминать", "err"); return null; }
+  return {
+    hero: $("hero").value,
+    items: buildNames(),
+    active_enabled: activeList(),
+    enemy: enemyPayload(),
+    ability: abilityChoice(),
+    max_fight_time: 60,
+  };
+}
+
+async function compare() {
+  if (!state.savedA || !state.savedB) { setStatus("Сначала запомните сборки A и B", "err"); return; }
+  if (state.savedA.hero !== state.savedB.hero) { setStatus("A и B должны быть для одного героя", "err"); return; }
+  setStatus("Сравниваю...", "");
+  const body = {
+    hero: state.savedA.hero,
+    a: { items: state.savedA.items, active_enabled: state.savedA.active_enabled || [] },
+    b: { items: state.savedB.items, active_enabled: state.savedB.active_enabled || [] },
+    enemy: enemyPayload(),
+    ability: abilityChoice(),
+    max_fight_time: 60,
+  };
+  const data = await api("/api/compare", body);
+  renderCompare(data, state.savedA, state.savedB);
+  setStatus("Сравнение готово", "ok");
+}
+
+const CMP_ROWS = [
+  ["weapon_dps", "DPS оружия", 1], ["spirit_dps", "DPS способностей", 1], ["total_dps", "Общий DPS", 1],
+  ["max_hp", "HP", 0], ["ehp_bullet", "EHP пуль", 0], ["heal_total", "Лечение за бой", 0], ["time_alive", "Время жизни, с", 1],
+  ["damage_dealt", "Урон до смерти врага", 0], ["total_damage", "Суммарный урон за бой", 0], ["cost", "Стоимость", 0],
+];
+
+function renderCompare(res, sa, sb) {
+  const root = $("compare");
+  root.innerHTML = "";
+  const banner = document.createElement("div");
+  banner.className = "cmp-banner";
+  const winText = res.winner === "tie" ? "ничья" : "победитель: " + res.winner;
+  banner.innerHTML = "Победитель по урону до смерти врага: <b>" + winText + "</b>";
+  root.appendChild(banner);
+
+  const table = document.createElement("table");
+  table.className = "cmp";
+  table.innerHTML = "<thead><tr><th>Метрика</th><th>A</th><th>B</th><th>Δ</th><th>Δ%</th></tr></thead>";
+  const tb = document.createElement("tbody");
+  CMP_ROWS.forEach(([key, label, digits]) => {
+    const d = res.delta[key];
+    const tr = document.createElement("tr");
+    const better = d.abs > 0 ? "b" : d.abs < 0 ? "a" : null;
+    const cells = [
+      label,
+      fmt(d.a, digits), fmt(d.b, digits),
+      (d.abs > 0 ? "+" : "") + fmt(d.abs, digits),
+      d.pct === null || d.pct === undefined ? "—" : (d.pct > 0 ? "+" : "") + fmt(d.pct, 1) + "%",
+    ];
+    cells.forEach((text, idx) => {
+      const td = document.createElement(idx === 0 ? "th" : "td");
+      td.textContent = text;
+      if ((better === "a" && idx === 1) || (better === "b" && idx === 2)) td.className = "win";
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb);
+  root.appendChild(table);
+
+  const note = document.createElement("div");
+  note.style.cssText = "color:var(--muted);font-size:12px;margin-top:8px";
+  note.textContent = "A: " + (sa.items.join(", ") || "—") + "  |  B: " + (sb.items.join(", ") || "—");
+  root.appendChild(note);
+}
+
+async function optimize() {
+  const budget = Math.max(0, Math.floor(Number($("budget").value) || 0));
+  if (!budget) { setStatus("Укажите бюджет больше 0", "err"); return; }
+  setStatus("Оптимизирую под бюджет " + budget + "...", "");
+  const body = {
+    hero: $("hero").value,
+    budget: budget,
+    enemy: enemyPayload(),
+    ability: abilityChoice(),
+    restarts: 4,
+    max_tier: 4,
+    max_fight_time: 60,
+    quality: Number($("quality").value) || 5,
+  };
+  const data = await api("/api/optimize", body);
+  state.activeEnabled.clear();
+  state.build = data.build.items.map((n) => state.itemsByName.get(n)).filter(Boolean);
+  // активки из плана включаем
+  (data.build.items || []).forEach((n) => {
+    const it = state.itemsByName.get(n);
+    if (it && it.is_active) state.activeEnabled.add(it.name);
+  });
+  if (state.pickerOpen) renderPicker();
+  renderSlots();
+  renderResults(data);
+  renderPlan(data.plan || []);
+  setStatus("Оптимизировано: стоимость " + data.build.cost + " / " + budget +
+    ", итераций " + data.iterations + ", score " + fmt(data.score, 1), "ok");
+}
+
+function renderPlan(plan) {
+  const root = $("results");
+  if (!root) return;
+  const old = document.getElementById("planBlock");
+  if (old) old.remove();
+  if (!plan.length) return;
+  const block = document.createElement("div");
+  block.id = "planBlock";
+  block.style.cssText = "margin-top:10px";
+  const h = document.createElement("h2");
+  h.textContent = "План покупок";
+  block.appendChild(h);
+  const ol = document.createElement("ol");
+  ol.className = "ab-list";
+  ol.style.cssText = "padding-left:18px";
+  plan.forEach((s) => {
+    const li = document.createElement("li");
+    li.textContent = "T" + s.tier + ": " + s.action + "  [" + s.spent + "/" + s.budget + ", score " + fmt(s.score, 1) + "]";
+    ol.appendChild(li);
+  });
+  block.appendChild(ol);
+  root.appendChild(block);
+}
+
+// ---------- wiring
+
+$("hero").addEventListener("change", () => withBusy(async () => { await loadAbilities(); }));
+$("pSearch").addEventListener("input", renderPicker);
+$("pClose").addEventListener("click", closePicker);
+$("btnCalc").addEventListener("click", () => withBusy(calculate));
+$("btnOpt").addEventListener("click", () => withBusy(optimize));
+$("quality").addEventListener("input", () => { $("qualityVal").textContent = $("quality").value; });
+$("btnA").addEventListener("click", () => {
+  const snap = snapshot();
+  if (snap) { state.savedA = snap; setStatus("Сборка A: " + (snap.items.join(", ") || "пусто") + " (герой " + snap.hero + ")", "ok"); }
+});
+$("btnB").addEventListener("click", () => {
+  const snap = snapshot();
+  if (snap) { state.savedB = snap; setStatus("Сборка B: " + (snap.items.join(", ") || "пусто") + " (герой " + snap.hero + ")", "ok"); }
+});
+$("btnCmp").addEventListener("click", () => withBusy(compare));
+$("eFill").addEventListener("click", () => withBusy(fillEnemy));
+
+init();
+</script>
+</body>
+</html>

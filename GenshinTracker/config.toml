@@ -1,0 +1,19 @@
+[general]
+map_id = 2
+lang = "ru-ru"
+radius = 60.0          # world units (~meters) within which F8/F9 affects the nearest marker
+
+[hotkeys]
+looted = "F8"
+empty = "F9"
+
+[overlay]
+enabled = true
+x = 40
+y = 40
+size = 200
+opacity = 0.85
+
+[minimap]
+enabled = false
+rect = [0, 0, 0, 0]    # x, y, w, h of the square minimap region on screen (px)

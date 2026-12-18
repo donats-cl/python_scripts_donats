@@ -1,43 +1,49 @@
-import math
+from dataclasses import dataclass
 
-from app import geo
+import pytest
 
-
-def test_bbox_and_norm_roundtrip():
-    box = geo.BBox(0, 0, 8192, 4096)
-    assert box.w == 8192 and box.h == 4096
-    nx, ny = geo.to_norm(4096, 2048, box)
-    assert nx == 0.5 and ny == 0.5
-    x, y = geo.from_norm(nx, ny, box)
-    assert math.isclose(x, 4096) and math.isclose(y, 2048)
+from src.geo import azimuth, distance, nearest, px_to_world, world_to_px
 
 
-def test_contains_pad():
-    box = geo.BBox(0, 0, 100, 100)
-    assert box.contains(50, 50)
-    assert not box.contains(-5, 50)
-    assert box.contains(-5, 50, pad=10)
+@dataclass
+class Marker:
+    x: float
+    y: float
 
 
-def test_nearest_sorted_and_limited():
-    pts = [geo.Pt("a", 0, 0), geo.Pt("b", 3, 0), geo.Pt("c", 10, 0)]
-    hits = geo.nearest(pts, 0, 0, radius=20)
-    assert [p.id for _, p in hits] == ["a", "b", "c"]
-    assert hits[0][0] == 0
-    assert len(geo.nearest(pts, 0, 0, radius=20, limit=2)) == 2
-    assert geo.nearest(pts, 0, 0, radius=1) == []
+def test_roundtrip():
+    origin = (100.0, 200.0)
+    px = world_to_px(12.5, -7.25, origin, zoom=2)
+    assert px_to_world(*px, origin, zoom=2) == pytest.approx((12.5, -7.25))
 
 
-def test_pack_dicts():
-    rows = [{"id": 1, "x": "10.5", "y": 20, "status": None, "kind": "chest", "name": None}]
-    packed = geo.pack(rows)
-    assert packed[0].id == "1"
-    assert packed[0].x == 10.5
-    assert packed[0].status == ""
-    assert packed[0].name == ""
+def test_known_value():
+    assert world_to_px(0.0, 0.0, (100.0, 200.0)) == (100.0, 200.0)
 
 
-def test_tile_of():
-    box = geo.BBox(0, 0, 8192, 8192)
-    assert geo.tile_of(0, 0, 0, box) == (0, 0)
-    assert geo.tile_of(8191, 8191, 1, box) == (1, 1)
+def test_zoom_halves():
+    assert world_to_px(0.0, 0.0, (100.0, 200.0), zoom=-2) == (25.0, 50.0)
+
+
+def test_distance_345():
+    assert distance((0.0, 0.0), (3.0, 4.0)) == pytest.approx(5.0)
+
+
+def test_azimuth_cardinals():
+    assert azimuth((0.0, 0.0), (0.0, -1.0)) == pytest.approx(0.0)
+    assert azimuth((0.0, 0.0), (1.0, 0.0)) == pytest.approx(90.0)
+    assert azimuth((0.0, 0.0), (0.0, 1.0)) == pytest.approx(180.0)
+    assert azimuth((0.0, 0.0), (-1.0, 0.0)) == pytest.approx(270.0)
+
+
+def test_nearest_radius_filter():
+    markers = [Marker(0.0, 10.0), Marker(0.0, 30.0)]
+    found = nearest((0.0, 0.0), markers, radius=20.0)
+    assert found is not None
+    assert found[0] is markers[0]
+    assert found[1] == pytest.approx(10.0)
+
+
+def test_nearest_none_when_nothing_in_radius():
+    markers = [Marker(0.0, 100.0)]
+    assert nearest((0.0, 0.0), markers, radius=20.0) is None

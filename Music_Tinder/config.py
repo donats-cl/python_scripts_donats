@@ -1,4 +1,5 @@
 """Central configuration for the Music Tinder app."""
+
 from __future__ import annotations
 
 import os
@@ -19,7 +20,7 @@ POOL_TARGET = 120
 MIN_MODEL_ROWS = 30
 MIN_TRAIN_ROWS = 20
 
-HOST = os.getenv("HOST", "127.0.0.1")
+HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "8000"))
 
 DEEZER_BASE = "https://api.deezer.com"

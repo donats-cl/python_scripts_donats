@@ -190,6 +190,20 @@
     cursor: pointer;
   }
   .play:disabled { opacity: .3; cursor: default; }
+  .copy {
+    margin-left: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .copy:hover { color: var(--text); border-color: var(--accent); }
+  .copy:active { background: var(--surface); }
+  .copy:focus-visible { outline: 2px solid var(--like); outline-offset: 2px; }
   .muted { color: var(--muted); font-size: 12px; }
   .empty {
     position: absolute;
@@ -365,6 +379,7 @@
         <div class="audio-row">
           <button id="playBtn" class="play" aria-label="Воспроизвести превью" disabled>▶</button>
           <span id="previewLabel" class="muted">нет превью</span>
+          <button id="copyBtn" class="copy" type="button" aria-label="Скопировать название и исполнителя" title="Копировать: название - исполнитель">⧉ копировать</button>
         </div>
       </div>
     </div>
@@ -412,6 +427,7 @@
   const chipsEl = $("chips");
   const playBtn = $("playBtn");
   const previewLabel = $("previewLabel");
+  const copyBtn = $("copyBtn");
   const audio = $("audio");
   const likeBtn = $("likeBtn");
   const dislikeBtn = $("dislikeBtn");
@@ -487,6 +503,40 @@
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 4000);
+  }
+
+  function trackLabel(track) {
+    const title = (track && track.title) || "Без названия";
+    const artist = (track && track.artist) || "Неизвестный исполнитель";
+    return `${title} - ${artist}`;
+  }
+
+  function legacyCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    if (!ok) throw new Error("copy_failed");
+  }
+
+  async function copyCurrent() {
+    if (!state.current) return;
+    const text = trackLabel(state.current);
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else legacyCopy(text);
+      toast(`скопировано: ${text}`);
+      copyBtn.textContent = "✓ скопировано";
+      clearTimeout(copyBtn._timer);
+      copyBtn._timer = setTimeout(() => { copyBtn.textContent = "⧉ копировать"; }, 1400);
+    } catch (err) {
+      toast("не удалось скопировать — выдели текст вручную");
+    }
   }
 
   function fmtDuration(seconds) {
@@ -912,6 +962,7 @@
   dislikeBtn.addEventListener("click", () => commit(0));
   undoBtn.addEventListener("click", undo);
   playBtn.addEventListener("click", toggleAudio);
+  copyBtn.addEventListener("click", copyCurrent);
   retryBtn.addEventListener("click", bootstrap);
   volInput.addEventListener("input", () => {
     state.volume = clampVolume(parseFloat(volInput.value) / 100);
@@ -952,6 +1003,11 @@
     } else if (event.key.toLowerCase() === "u") {
       event.preventDefault();
       undo();
+    } else if (event.key.toLowerCase() === "c") {
+      const tag = event.target && event.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      event.preventDefault();
+      copyCurrent();
     } else if (event.code === "Space") {
       const tag = event.target && event.target.tagName;
       if (tag === "BUTTON" || tag === "INPUT" || tag === "TEXTAREA") return;
