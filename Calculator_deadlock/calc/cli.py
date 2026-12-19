@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 
 from .abilities import Ability, hero_abilities, load_abilities
-from .build import Build, load_build, make_build
+from .build import MAX_ITEMS, Build, load_build, make_build
 from .combat import SpellProfile, spell_dps, spell_hit_damage, simulate
 from .damage import EnemyParams, cooldown
 from .heroes import get_hero, load_heroes
 from .items import load_items
 from .optimize import optimize_build
+from .progression import plan_progression
 
 
 def _common_parser() -> argparse.ArgumentParser:
@@ -170,6 +172,53 @@ def _cmd_optimize(args, hero, enemy, items, all_abilities) -> int:
     return 0
 
 
+def _load_enemy_order(spec: str) -> str:
+    text = spec.strip()
+    if text.startswith("@") and not re.match(r"^@\s*\d", text):
+        path = text[1:]
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    return spec
+
+
+def _cmd_progress(args, hero, enemy, items, all_abilities) -> int:
+    selected = _select_abilities(hero, all_abilities, args.ability)
+    spells = _spells(selected)
+    enemy_hero = hero
+    if args.enemy_hero:
+        enemy_hero = get_hero(args.enemy_hero, load_heroes())
+    enemy_selected = _select_abilities(
+        enemy_hero, all_abilities, args.enemy_ability
+    )
+    enemy_order = args.enemy_order
+    if enemy_order is not None:
+        enemy_order = _load_enemy_order(enemy_order)
+    res = plan_progression(
+        hero,
+        items,
+        budget=args.budget,
+        enemy_hero=enemy_hero,
+        enemy_order=enemy_order,
+        max_items=args.max_items,
+        max_tier=args.max_tier,
+        spells=spells or None,
+        enemy_spells=_spells(enemy_selected) or None,
+        enemy_template=enemy,
+        max_fight_time=args.max_fight_time,
+        sell_penalty=args.sell_penalty,
+    )
+    print(
+        "warning: --enemy-bullet/--enemy-spirit/--enemy-hp/"
+        "--enemy-bullet-resist/--enemy-spirit-resist не используются в progress "
+        "(урон/хп врага берутся из его билда); используются только "
+        "--distance/--headshot/--melee и nearby-heroes"
+    )
+    print(res)
+    print(f"Own final: {res.own_final}")
+    print(f"Enemy final: {res.enemy_final}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="calc.cli")
     common = _common_parser()
@@ -190,6 +239,20 @@ def main(argv: list[str] | None = None) -> int:
     p_opt.add_argument("--max-tier", type=int, default=4)
     p_opt.add_argument("--quality", type=int, default=5, help="1..10 beam search quality")
     p_opt.set_defaults(func=_cmd_optimize)
+
+    p_prog = sub.add_parser("progress", parents=[common])
+    p_prog.add_argument("--budget", type=int, required=True)
+    p_prog.add_argument("--enemy-order", default=None)
+    p_prog.add_argument("--enemy-hero", default=None)
+    p_prog.add_argument(
+        "--enemy-ability",
+        default=None,
+        help="ability name/class_name or 'all' for the enemy hero",
+    )
+    p_prog.add_argument("--max-tier", type=int, default=4)
+    p_prog.add_argument("--max-items", type=int, default=MAX_ITEMS)
+    p_prog.add_argument("--sell-penalty", type=float, default=0.05)
+    p_prog.set_defaults(func=_cmd_progress)
 
     try:
         args = parser.parse_args(argv)

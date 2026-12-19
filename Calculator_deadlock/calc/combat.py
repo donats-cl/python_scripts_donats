@@ -305,6 +305,7 @@ def simulate(
     spell: SpellProfile | None = None,
     max_fight_time: float = 60.0,
     spells: Sequence[SpellProfile] | None = None,
+    souls: float | None = None,
 ) -> CombatResult:
     """Simulate the fight.
 
@@ -314,9 +315,13 @@ def simulate(
     """
     if enemy is None:
         enemy = EnemyParams()
-    res = _simulate(build, enemy, spell, max_fight_time, spells, max_fight_time)
+    res = _simulate(
+        build, enemy, spell, max_fight_time, spells, max_fight_time, souls
+    )
     if res.stats.stacking_ramp and res.time_alive < max_fight_time - 1e-9:
-        res = _simulate(build, enemy, spell, max_fight_time, spells, res.time_alive)
+        res = _simulate(
+            build, enemy, spell, max_fight_time, spells, res.time_alive, souls
+        )
     return res
 
 
@@ -327,6 +332,7 @@ def _simulate(
     max_fight_time: float,
     spells: Sequence[SpellProfile] | None,
     fight_time: float,
+    souls: float | None = None,
 ) -> CombatResult:
     if enemy is None:
         enemy = EnemyParams()
@@ -335,7 +341,9 @@ def _simulate(
         profiles.append(spell)
     if spells:
         profiles.extend(spells)
-    stats = compute_stats(build, enemy, fight_time=fight_time, spells=profiles)
+    stats = compute_stats(
+        build, enemy, souls=souls, fight_time=fight_time, spells=profiles
+    )
     weapon_dps = stats.weapon_dps_sustained
     spirit_dps = (
         sum(spell_dps(p, stats, enemy) for p in profiles)

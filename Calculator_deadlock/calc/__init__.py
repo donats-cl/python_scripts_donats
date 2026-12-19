@@ -45,6 +45,14 @@ from .combat import (
 )
 from .abilities import Ability, load_abilities, hero_abilities
 from .optimize import OptimizeResult, PlanStep, score, optimize_build
+from .progression import (
+    EnemyAction,
+    Stage,
+    ProgressionResult,
+    parse_enemy_order,
+    resolve_item,
+    plan_progression,
+)
 
 __all__ = [
     "StatBlock",
@@ -95,4 +103,10 @@ __all__ = [
     "PlanStep",
     "score",
     "optimize_build",
+    "EnemyAction",
+    "Stage",
+    "ProgressionResult",
+    "parse_enemy_order",
+    "resolve_item",
+    "plan_progression",
 ]
